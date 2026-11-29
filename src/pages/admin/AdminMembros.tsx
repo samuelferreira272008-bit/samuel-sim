@@ -69,12 +69,12 @@ export default function AdminMembros() {
                 <TableRow key={user.id}>
                   <TableCell>
                     <div className="font-medium text-foreground">{user.profile?.display_name ?? "Sem nome"}</div>
-                    <div className="text-xs text-muted-foreground">{user.email}</div>
+                    <div className="text-xs text-muted-foreground [overflow-wrap:anywhere]">{user.email}</div>
                   </TableCell>
                   <TableCell><RoleBadge role={user.role} /></TableCell>
                   <TableCell><Badge variant={user.profile?.status === "active" ? "default" : "destructive"}>{user.profile?.status ?? "active"}</Badge></TableCell>
-                  <TableCell>{user.purchases_count} · {user.total_spent.toLocaleString("pt-PT")} Kz</TableCell>
-                  <TableCell>{user.activity_count}</TableCell>
+                  <TableCell className="tabular-nums">{user.purchases_count} · {user.total_spent.toLocaleString("pt-PT")} Kz</TableCell>
+                  <TableCell className="tabular-nums">{user.activity_count}</TableCell>
                   <TableCell className="text-right"><Button variant="outline" size="sm" onClick={() => setSelected(user)}>Ver perfil</Button></TableCell>
                 </TableRow>
               ))}
@@ -123,7 +123,7 @@ export default function AdminMembros() {
 }
 
 function Summary({ label, value, icon }: { label: string; value: number; icon: ReactNode }) {
-  return <Card><CardContent className="flex items-center gap-3 p-4"><div className="rounded-md bg-muted p-2 text-muted-foreground">{icon}</div><div><p className="text-xs text-muted-foreground">{label}</p><p className="text-xl font-bold text-foreground">{value}</p></div></CardContent></Card>;
+  return <Card><CardContent className="flex items-center gap-3 p-4"><div className="rounded-md bg-muted p-2 text-muted-foreground shrink-0">{icon}</div><div className="min-w-0"><p className="text-xs text-muted-foreground">{label}</p><p className="text-xl font-bold text-foreground tabular-nums">{value}</p></div></CardContent></Card>;
 }
-function Info({ label, value }: { label: string; value: string }) { return <div className="rounded-md border border-border p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="break-words text-sm font-medium text-foreground">{value}</p></div>; }
+function Info({ label, value }: { label: string; value: string }) { return <div className="rounded-md border border-border p-3 min-w-0"><p className="text-xs text-muted-foreground">{label}</p><p className="[overflow-wrap:anywhere] text-sm font-medium text-foreground">{value}</p></div>; }
 function RoleBadge({ role }: { role: string }) { return <Badge variant={role === "admin" ? "default" : "secondary"}>{role}</Badge>; }

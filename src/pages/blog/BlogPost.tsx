@@ -288,7 +288,7 @@ export default function BlogPost() {
           src={post.cover_image}
           alt={post.title}
           decoding="async"
-          fetchPriority="high"
+          {...({ fetchpriority: "high" } as Record<string, string>)}
           className="mb-8 w-full rounded-lg border border-border object-cover"
         />
       )}

@@ -54,7 +54,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegação móvel inferior"
-      className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-border/80 bg-background/95 backdrop-blur-xl shadow-2xl pb-safe transition-all"
+      className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-border/80 bg-background/95 backdrop-blur-xl shadow-2xl pb-safe"
     >
       <div className="grid h-16 grid-cols-5 items-center gap-1 px-1.5">
         {navItems.map((item) => {
@@ -68,7 +68,7 @@ export function MobileBottomNav() {
                 type="button"
                 onClick={item.action}
                 aria-label="Abrir menu completo"
-                className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-muted-foreground transition-all active:scale-95 hover:text-foreground focus-visible:outline-none"
+                className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-muted-foreground transition-[transform,color] duration-150 ease-out-emil active:scale-[0.97] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="relative flex h-7 w-7 items-center justify-center rounded-lg">
                   <Icon className="h-5 w-5" />
@@ -82,21 +82,18 @@ export function MobileBottomNav() {
             <Link
               key={item.label}
               to={item.to!}
-              className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl py-1 transition-all active:scale-95 focus-visible:outline-none ${
+              className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl py-1 transition-[transform,color] duration-150 ease-out-emil active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isActive
                   ? "text-foreground font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <div
-                className={`relative flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
+                className={`relative flex h-7 w-7 items-center justify-center rounded-lg transition-colors duration-150 ${
                   isActive ? "bg-foreground/10 text-foreground" : ""
                 }`}
               >
                 <Icon className={`h-5 w-5 ${isActive ? "stroke-[2.5]" : "stroke-2"}`} />
-                {isActive && (
-                  <span className="absolute -bottom-0.5 h-1 w-1 rounded-full bg-foreground" />
-                )}
               </div>
               <span className="text-[11px] tracking-tight">{item.label}</span>
             </Link>

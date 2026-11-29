@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { FolderOpen, Download, Play, AppWindow } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -12,6 +11,20 @@ import { GlowCard } from "@/components/visuals/GlowCard";
 import { LottiePlayPulse } from "@/components/visuals/LottieMicro";
 import { useSEO } from "@/lib/seo";
 import { db, formatPrice, normalizeExternalUrl, repoTypePath } from "@/lib/repo";
+
+interface RepoItemRow {
+  id: string;
+  title: string;
+  description?: string | null;
+  thumbnail_url?: string | null;
+  gallery?: string[] | null;
+  transparent_thumbnail?: boolean | null;
+  content_url?: string | null;
+  download_url?: string | null;
+  version?: string | null;
+  price?: number | null;
+  status?: string | null;
+}
 
 const config: Record<string, { title: string; subtitle: string; eyebrow: string }> = {
   app: {
@@ -71,19 +84,16 @@ export default function Repositorio({ type }: { type: "app" | "project" | "conte
     }, new Map<string, Record<string, unknown>>()).values(),
   );
 
-  const shown = items.filter((i: any) =>
+  const shown = (items as unknown as RepoItemRow[]).filter((i) =>
     `${i.title} ${i.description ?? ""}`.toLowerCase().includes(q.toLowerCase()),
   );
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:py-16 sm:px-6 lg:px-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-        {c.eyebrow}
-      </p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+      <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
         {c.title}
       </h1>
-      <p className="mt-2 text-base sm:text-lg text-muted-foreground">{c.subtitle}</p>
+      <p className="mt-2.5 max-w-[60ch] text-base sm:text-lg text-muted-foreground">{c.subtitle}</p>
 
       <div className="mb-6 sm:mb-8 mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
         <Input
@@ -114,7 +124,7 @@ export default function Repositorio({ type }: { type: "app" | "project" | "conte
         />
       ) : (
         <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((it: any) => {
+          {shown.map((it) => {
             const img = it.thumbnail_url ?? it.gallery?.[0];
             const resolvedUrl = normalizeExternalUrl(it.content_url);
             const hasWebUrl = !!resolvedUrl;
@@ -133,7 +143,7 @@ export default function Repositorio({ type }: { type: "app" | "project" | "conte
                         alt={it.title}
                         loading="lazy"
                         decoding="async"
-                        className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                        className={`h-full w-full hover-zoom ${
                           it.transparent_thumbnail ? "object-contain p-6" : "object-cover"
                         }`}
                       />
@@ -142,28 +152,35 @@ export default function Repositorio({ type }: { type: "app" | "project" | "conte
                         <FolderOpen className="h-10 w-10 text-muted-foreground/60" />
                       </div>
                     )}
-                    {hasWebUrl && (
-                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-background/95 px-2.5 py-1 text-[11px] font-semibold text-foreground backdrop-blur-md shadow-xs border border-border/80">
-                        <LottiePlayPulse className="h-3.5 w-3.5" /> Executável
-                      </span>
-                    )}
                   </div>
 
                   <div className="space-y-2 p-4 sm:p-5">
-                    <div className="flex flex-wrap gap-1.5 items-center">
-                      {type === "app" && (
-                        <Badge variant="secondary" className="font-semibold text-xs">
-                          {formatPrice(it.price)}
-                        </Badge>
-                      )}
-                      {it.version && <Badge variant="outline">v{it.version}</Badge>}
-                      {it.download_url && (
-                        <Badge variant="outline" className="gap-1">
-                          <Download className="h-3 w-3" /> Download
-                        </Badge>
-                      )}
-                    </div>
-                    <h3 className="text-base sm:text-lg font-bold text-foreground group-hover:text-foreground/90 transition-colors">
+                    {(type === "app" || it.version || it.download_url || hasWebUrl) && (
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted-foreground tabular-nums">
+                        {type === "app" && (
+                          <span className="font-semibold text-foreground">{formatPrice(it.price)}</span>
+                        )}
+                        {it.version && (
+                          <span>
+                            {type === "app" && <span aria-hidden="true" className="text-border mr-2">·</span>}
+                            v{it.version}
+                          </span>
+                        )}
+                        {it.download_url && (
+                          <span className="inline-flex items-center gap-1">
+                            {(type === "app" || it.version) && <span aria-hidden="true" className="text-border mr-1">·</span>}
+                            <Download className="h-3 w-3" /> Download
+                          </span>
+                        )}
+                        {hasWebUrl && (
+                          <span className="inline-flex items-center gap-1 text-foreground">
+                            {(type === "app" || it.version || it.download_url) && <span aria-hidden="true" className="text-border mr-1">·</span>}
+                            <LottiePlayPulse className="h-3 w-3" /> Executável
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <h3 className="text-base sm:text-lg font-bold text-foreground group-hover:text-foreground/90 transition-colors duration-150">
                       {it.title}
                     </h3>
                     {it.description && (
@@ -176,7 +193,7 @@ export default function Repositorio({ type }: { type: "app" | "project" | "conte
 
                 {/* Bottom Actions Bar */}
                 <div className="flex items-center justify-between border-t border-border/60 p-3 sm:p-4 bg-secondary/20 gap-2">
-                  <Button variant="ghost" size="sm" asChild className="text-xs min-h-[40px] px-3">
+                  <Button variant="ghost" size="sm" asChild className="text-xs min-h-[44px] sm:min-h-[38px] px-3">
                     <Link to={`${repoTypePath[type]}/${it.id}`}>Ver Detalhes</Link>
                   </Button>
 
@@ -184,7 +201,7 @@ export default function Repositorio({ type }: { type: "app" | "project" | "conte
                     <Button
                       size="sm"
                       onClick={() => setRunningApp({ title: it.title, url: resolvedUrl })}
-                      className="text-xs font-semibold shadow-xs min-h-[40px] px-3.5"
+                      className="text-xs font-semibold shadow-xs min-h-[44px] sm:min-h-[38px] px-3.5"
                     >
                       <Play className="mr-1.5 h-3.5 w-3.5 fill-current" /> Executar App
                     </Button>

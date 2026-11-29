@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useSEO } from "@/lib/seo";
 
 const typeLabel: Record<string, string> = { all: "Todos", post: "Blog", project: "Projetos", product: "Produtos" };
 
@@ -17,6 +18,12 @@ export default function SearchPage() {
   const [loading, setLoading] = useState(false);
 
   const trimmedQuery = useMemo(() => query.trim(), [query]);
+
+  useSEO({
+    title: trimmedQuery ? `Pesquisa: ${trimmedQuery} — Samuel Simão` : "Pesquisa — Samuel Simão",
+    description: "Encontra artigos, aplicações, projetos e produtos digitais na plataforma Samuel Simão.",
+    noindex: true,
+  });
 
   useEffect(() => {
     const next = new URLSearchParams();

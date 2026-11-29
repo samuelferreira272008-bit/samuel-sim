@@ -46,9 +46,9 @@ export function MediaBlock({
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden border border-border/60",
+        "relative w-full overflow-hidden",
         aspect,
-        rounded && "rounded-2xl",
+        rounded && "rounded-2xl border border-border/60",
         transparent && "bg-checker",
         !transparent && "bg-muted",
         className

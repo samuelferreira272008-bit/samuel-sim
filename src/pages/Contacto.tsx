@@ -116,9 +116,9 @@ export default function Contacto() {
     <div className="relative overflow-hidden bg-mesh">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:py-16 lg:py-20 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
           className="max-w-2xl"
         >
           <p className="text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground">Contacto</p>
@@ -141,7 +141,7 @@ export default function Contacto() {
                 <CheckCircle2 className="h-8 w-8" />
               </div>
               <h2 className="text-2xl font-bold text-foreground">Mensagem recebida!</h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground [overflow-wrap:anywhere]">
                 Obrigado pelo teu contacto, <span className="font-medium text-foreground">{form.name}</span>. Responderei o mais brevemente possível para <span className="font-medium text-foreground">{form.email}</span>.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
@@ -165,9 +165,9 @@ export default function Contacto() {
             </motion.div>
           ) : (
             <motion.form
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              transition={{ duration: 0.22, delay: 0.04, ease: [0.23, 1, 0.32, 1] }}
               onSubmit={submit}
               className="space-y-4 rounded-2xl border border-border/60 bg-background p-6 sm:p-8"
             >
@@ -178,6 +178,7 @@ export default function Contacto() {
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                     placeholder="O teu nome"
+                    autoComplete="name"
                     required
                   />
                 </div>
@@ -185,6 +186,10 @@ export default function Contacto() {
                   <Label>Email</Label>
                   <Input
                     type="email"
+                    inputMode="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    autoComplete="email"
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                     placeholder="teu@email.com"
@@ -218,37 +223,29 @@ export default function Contacto() {
           )}
 
           <div className="grid gap-4 sm:grid-cols-2">
-            {channels.map((c: any, i) => (
-              <motion.div
-                key={c.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-              >
-                <Card className="group h-full border-border/60 transition-all hover:-translate-y-1 hover:shadow-elegant">
-                  <CardContent className="p-5 sm:p-6">
-                    <div className="mb-4 inline-flex rounded-xl bg-secondary p-3">
-                      <c.icon className="h-5 w-5 text-foreground" />
-                    </div>
-                    <h3 className="font-semibold text-foreground">{c.name}</h3>
-                    <p className="mt-1 truncate text-sm text-muted-foreground">{c.value}</p>
-                    <Button variant="outline" size="sm" className="mt-4 min-h-[44px] sm:min-h-[36px] w-full sm:w-auto rounded-xl" asChild>
-                      {c.isRoute ? (
-                        <Link to={c.href}>Abrir</Link>
-                      ) : (
-                        <a
-                          href={c.href}
-                          target={c.external ? "_blank" : undefined}
-                          rel="noopener noreferrer"
-                        >
-                          Abrir
-                        </a>
-                      )}
-                    </Button>
-                  </CardContent>
-                </Card>
-              </motion.div>
+            {channels.map((c: any) => (
+              <Card key={c.name} className="group h-full min-w-0 border-border/60 hover-lift hover:border-foreground/30 hover:shadow-elegant">
+                <CardContent className="p-5 sm:p-6">
+                  <div className="mb-4 inline-flex rounded-xl bg-secondary p-3">
+                    <c.icon className="h-5 w-5 text-foreground" />
+                  </div>
+                  <h3 className="font-semibold text-foreground">{c.name}</h3>
+                  <p className="mt-1 truncate text-sm text-muted-foreground">{c.value}</p>
+                  <Button variant="outline" size="sm" className="mt-4 min-h-[44px] sm:min-h-[36px] w-full sm:w-auto rounded-xl" asChild>
+                    {c.isRoute ? (
+                      <Link to={c.href}>Abrir</Link>
+                    ) : (
+                      <a
+                        href={c.href}
+                        target={c.external ? "_blank" : undefined}
+                        rel="noopener noreferrer"
+                      >
+                        Abrir
+                      </a>
+                    )}
+                  </Button>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>

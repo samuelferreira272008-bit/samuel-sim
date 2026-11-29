@@ -84,7 +84,7 @@ export function AppRunner({
       ref={containerRef}
       className={`${
         isFullscreen
-          ? "fixed inset-0 z-50 flex flex-col bg-background p-0 sm:p-3 animate-in fade-in duration-200"
+          ? "fixed inset-0 z-50 flex flex-col bg-background p-0 pb-safe sm:p-3 animate-in fade-in duration-200"
           : "relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
       } ${className}`}
     >
@@ -210,13 +210,13 @@ export function AppRunner({
 
       {/* Frame Container */}
       <div
-        className={`relative flex-1 flex items-center justify-center bg-muted/40 transition-all ${
+        className={`relative flex-1 flex items-center justify-center bg-muted/40 ${
           isFullscreen ? "p-1 sm:p-3 overflow-hidden" : "p-1.5 sm:p-4"
         }`}
       >
         {/* Iframe Wrapper with responsive viewport constraints and dvh */}
         <div
-          className={`relative transition-all duration-300 shadow-lg overflow-hidden rounded-lg sm:rounded-xl border border-border bg-background ${viewportWidthClass} ${
+          className={`relative transition-[max-width,height] duration-200 ease-out-emil shadow-lg overflow-hidden rounded-lg sm:rounded-xl border border-border bg-background ${viewportWidthClass} ${
             isFullscreen ? "h-[calc(100dvh-54px)] w-full" : "h-[460px] sm:h-[620px] w-full"
           }`}
         >

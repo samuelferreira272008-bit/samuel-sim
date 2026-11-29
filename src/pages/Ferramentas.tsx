@@ -9,6 +9,16 @@ import { EmptyState } from "@/components/dashboard/EmptyState";
 import { useSEO } from "@/lib/seo";
 import { MediaBlock } from "@/components/media/MediaBlock";
 
+interface ToolRow {
+  id: string;
+  title: string;
+  description?: string | null;
+  thumbnail_url?: string | null;
+  video_url?: string | null;
+  transparent_thumbnail?: boolean | null;
+  content_url?: string | null;
+}
+
 export default function Ferramentas() {
   useSEO({
     title: "Ferramentas — Samuel Simão",
@@ -31,23 +41,22 @@ export default function Ferramentas() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8">
       <div className="mb-8 sm:mb-10">
-        <p className="text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground">Catálogo</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-foreground">Ferramentas</h1>
-        <p className="mt-2 text-base sm:text-lg text-muted-foreground">
+        <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">Ferramentas</h1>
+        <p className="mt-2.5 max-w-[60ch] text-base sm:text-lg text-muted-foreground">
           Coleção de ferramentas e recursos que uso ou recomendo.
         </p>
       </div>
 
       {isLoading ? (
         <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((i) => <Skeleton key={i} className="h-48 w-full rounded-lg" />)}
+          {[1, 2, 3].map((i) => <Skeleton key={i} className="h-48 w-full rounded-2xl" />)}
         </div>
       ) : items.length === 0 ? (
         <EmptyState icon={Wrench} title="Sem ferramentas ainda" description="Em breve este catálogo será populado." />
       ) : (
         <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item: any) => (
-            <Card key={item.id} className="group flex flex-col overflow-hidden border-border/60 transition-all hover:-translate-y-1 hover:shadow-elegant">
+          {(items as ToolRow[]).map((item) => (
+            <Card key={item.id} className="group flex flex-col overflow-hidden rounded-2xl border-border/70 hover-lift hover:border-foreground/30 hover:shadow-elegant">
               {(item.thumbnail_url || item.video_url) && (
                 <MediaBlock
                   imageUrl={item.thumbnail_url}

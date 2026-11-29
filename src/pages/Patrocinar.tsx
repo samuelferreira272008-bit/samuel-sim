@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
 import {
   Check,
   Minus,
@@ -308,7 +307,7 @@ export default function Patrocinar() {
               <button
                 type="button"
                 onClick={() => setCadence("monthly")}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
+                className={`min-h-[44px] sm:min-h-[36px] rounded-lg px-4 py-2 sm:py-1.5 text-sm font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] whitespace-nowrap ${
                   cadence === "monthly"
                     ? "bg-foreground text-background shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -319,7 +318,7 @@ export default function Patrocinar() {
               <button
                 type="button"
                 onClick={() => setCadence("annual")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
+                className={`inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg px-4 py-2 sm:py-1.5 text-sm font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] whitespace-nowrap ${
                   cadence === "annual"
                     ? "bg-foreground text-background shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -327,7 +326,7 @@ export default function Patrocinar() {
               >
                 <span>Faturação Anual</span>
                 <span
-                  className={`text-[11px] font-semibold px-1.5 py-0.5 rounded ${
+                  className={`text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded ${
                     cadence === "annual" ? "bg-background/20 text-background" : "bg-muted text-foreground"
                   }`}
                 >
@@ -343,7 +342,7 @@ export default function Patrocinar() {
                   key={cur}
                   type="button"
                   onClick={() => setCurrency(cur)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold tracking-wide transition-colors whitespace-nowrap ${
+                  className={`min-h-[44px] sm:min-h-[36px] rounded-lg px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] whitespace-nowrap ${
                     currency === cur
                       ? "bg-foreground text-background shadow-xs"
                       : "text-muted-foreground hover:text-foreground"
@@ -377,13 +376,9 @@ export default function Patrocinar() {
                 : null;
 
             return (
-              <motion.div
+              <div
                 key={plan.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className={`relative flex flex-col justify-between rounded-3xl border transition-all duration-300 ${
+                className={`relative flex flex-col justify-between rounded-3xl border transition-[border-color,background-color,box-shadow] duration-200 ease-out-emil ${
                   isPopular
                     ? "border-foreground bg-card shadow-glow ring-1 ring-foreground/20 lg:-translate-y-3 z-10"
                     : "border-border/80 bg-card/60 hover:border-foreground/40 hover:bg-card"
@@ -454,9 +449,9 @@ export default function Patrocinar() {
                     onClick={() => handleOpenPlan(plan)}
                     variant={isPopular ? "default" : "outline"}
                     size="lg"
-                    className={`w-full font-semibold transition-all ${
+                    className={`min-h-[46px] w-full font-semibold ${
                       isPopular
-                        ? "shadow-glow hover:scale-[1.01]"
+                        ? "shadow-glow"
                         : "hover:border-foreground hover:bg-foreground hover:text-background"
                     }`}
                   >
@@ -464,7 +459,7 @@ export default function Patrocinar() {
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -491,7 +486,7 @@ export default function Patrocinar() {
               <button
                 type="button"
                 onClick={() => setMobileCompareTier("bronze")}
-                className={`rounded-lg py-2 text-xs font-semibold transition-all ${
+                className={`min-h-[44px] rounded-lg py-2 text-xs font-semibold transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] ${
                   mobileCompareTier === "bronze"
                     ? "bg-foreground text-background shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -502,7 +497,7 @@ export default function Patrocinar() {
               <button
                 type="button"
                 onClick={() => setMobileCompareTier("silver")}
-                className={`rounded-lg py-2 text-xs font-semibold transition-all ${
+                className={`min-h-[44px] rounded-lg py-2 text-xs font-semibold transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] ${
                   mobileCompareTier === "silver"
                     ? "bg-foreground text-background shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -513,7 +508,7 @@ export default function Patrocinar() {
               <button
                 type="button"
                 onClick={() => setMobileCompareTier("gold")}
-                className={`rounded-lg py-2 text-xs font-semibold transition-all ${
+                className={`min-h-[44px] rounded-lg py-2 text-xs font-semibold transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] ${
                   mobileCompareTier === "gold"
                     ? "bg-foreground text-background shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -671,7 +666,7 @@ export default function Patrocinar() {
                   key={f.key}
                   type="button"
                   onClick={() => setSponsorFilter(f.key)}
-                  className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`min-h-[44px] sm:min-h-[32px] rounded-lg px-3 py-1 text-xs font-medium transition-[color,background-color,transform] duration-150 ease-out-emil active:scale-[0.97] ${
                     sponsorFilter === f.key
                       ? "bg-foreground text-background"
                       : "text-muted-foreground hover:text-foreground"
@@ -715,7 +710,7 @@ export default function Patrocinar() {
                 {filteredSponsors.map((s: any) => (
                   <Card
                     key={s.id}
-                    className="group border-border/70 bg-card transition-all hover:border-foreground/50 hover:shadow-sm"
+                    className="group border-border/70 bg-card transition-[border-color,box-shadow] duration-150 ease-out-emil hover:border-foreground/50 hover:shadow-sm"
                   >
                     <CardContent className="flex items-center gap-3.5 p-4">
                       <Avatar className="h-11 w-11 border border-border">

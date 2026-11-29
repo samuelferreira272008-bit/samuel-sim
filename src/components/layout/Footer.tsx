@@ -44,23 +44,23 @@ export function Footer() {
   ) as [string, string][];
 
   return (
-    <footer className="border-t border-border/40 bg-background">
+    <footer className="border-t border-border/60 bg-background">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Info */}
-          <div className="space-y-3">
-            <h3 className="text-lg font-bold text-foreground">{fullName}</h3>
+          <div className="min-w-0 space-y-3">
+            <h3 className="font-display text-lg font-bold text-foreground">{fullName}</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               {headline}. Construo ferramentas digitais, projetos práticos e conteúdos educativos pensados para simplificar a tecnologia.
             </p>
             <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5 text-foreground" />
-              {location}
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-foreground" />
+              <span>{location}</span>
             </p>
           </div>
 
           {/* Links */}
-          <div>
+          <div className="min-w-0">
             <h4 className="text-sm font-semibold text-foreground">Plataforma</h4>
             <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-0.5 sm:gap-y-2">
               {footerLinks.map((link) => (
@@ -77,17 +77,17 @@ export function Footer() {
           </div>
 
           {/* Direct Channels & Social */}
-          <div>
+          <div className="min-w-0">
             <h4 className="text-sm font-semibold text-foreground">Contacto & Redes</h4>
             <ul className="mt-2 space-y-0.5 sm:space-y-2 text-sm text-muted-foreground">
               {profile?.contact_email && (
                 <li>
                   <a
                     href={`mailto:${profile.contact_email}`}
-                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 py-1 sm:py-0 transition-colors hover:text-foreground break-all"
+                    className="inline-flex max-w-full min-h-[44px] sm:min-h-0 items-center gap-2 py-1 sm:py-0 transition-colors hover:text-foreground"
                   >
                     <Mail className="h-3.5 w-3.5 shrink-0" />
-                    {profile.contact_email}
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{profile.contact_email}</span>
                   </a>
                 </li>
               )}
@@ -144,7 +144,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-border/40 pt-6 text-center text-sm text-muted-foreground">
+        <div className="mt-8 border-t border-border/60 pt-6 text-center text-sm text-muted-foreground tabular-nums">
           © {new Date().getFullYear()} {fullName}. Todos os direitos reservados.
         </div>
       </div>

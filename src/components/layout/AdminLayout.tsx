@@ -1,4 +1,4 @@
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   FileText,
@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useSEO } from "@/lib/seo";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Sidebar,
@@ -39,7 +38,7 @@ import {
 const adminItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
   { title: "Analytics", url: "/admin/analytics", icon: BarChart3 },
-  { title: "Assistente AI", url: "/admin/assistente", icon: Bot },
+  { title: "Gestor IA", url: "/admin/assistente", icon: Bot },
   { title: "Backups", url: "/admin/backups", icon: Archive },
   { title: "Pagamentos", url: "/admin/manual-payments", icon: CreditCard },
   { title: "Notificações", url: "/admin/notificacoes", icon: Bell },
@@ -64,10 +63,9 @@ function AdminSidebar() {
       <SidebarContent>
         <div className="flex items-center gap-2 px-4 py-3">
           {!collapsed && (
-            <>
-              <span className="text-sm font-bold text-sidebar-foreground">Admin</span>
-              <Badge variant="secondary" className="text-xs">Sistema</Badge>
-            </>
+            <span className="text-sm font-bold text-sidebar-foreground">
+              Admin <span className="font-normal text-muted-foreground">· Sistema</span>
+            </span>
           )}
         </div>
         <SidebarGroup>
@@ -98,31 +96,41 @@ function AdminSidebar() {
 }
 
 export function AdminLayout() {
-  useSEO({ title: "Administração — Samuel Simão", noindex: true });
+  useSEO({ title: "Administração · Samuel Simão", noindex: true });
+  const location = useLocation();
+  const activeItem =
+    adminItems.find((item) =>
+      item.url === "/admin"
+        ? location.pathname === "/admin"
+        : location.pathname.startsWith(item.url),
+    ) ?? adminItems[0];
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full">
+      <div className="min-h-[100dvh] flex w-full">
         <AdminSidebar />
-        <div className="flex-1 flex flex-col">
-          <header className="h-14 flex items-center gap-2 border-b border-border px-4">
-            <SidebarTrigger />
-            <span className="text-sm font-semibold text-foreground">Administração</span>
-            <Button asChild variant="ghost" size="sm" className="ml-auto">
+        <div className="min-w-0 flex-1 flex flex-col">
+          <header className="sticky top-0 z-30 h-14 flex items-center gap-2 border-b border-border/60 bg-background/85 px-4 backdrop-blur-md">
+            <SidebarTrigger className="min-h-[40px] min-w-[40px]" />
+            <div className="flex min-w-0 items-center gap-2 text-sm">
+              <span className="font-semibold text-foreground">Administração</span>
+              <span aria-hidden="true" className="text-border">·</span>
+              <span className="truncate text-muted-foreground">{activeItem.title}</span>
+            </div>
+            <Button asChild variant="ghost" size="sm" className="ml-auto shrink-0">
               <Link to="/">
                 <Home className="mr-2 h-4 w-4" />
-                Site público
+                <span className="hidden sm:inline">Site público</span>
               </Link>
             </Button>
-            <Button asChild variant="ghost" size="sm">
+            <Button asChild variant="ghost" size="sm" className="shrink-0">
               <Link to="/dashboard">
                 <LayoutDashboard className="mr-2 h-4 w-4" />
-                Painel
+                <span className="hidden sm:inline">Painel</span>
               </Link>
             </Button>
-            <Badge variant="destructive" className="text-xs">Admin</Badge>
           </header>
-          <main className="flex-1 p-6">
+          <main className="flex-1 p-4 sm:p-6">
             <Outlet />
           </main>
         </div>

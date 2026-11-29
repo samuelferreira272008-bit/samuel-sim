@@ -12,22 +12,22 @@ interface StatCardProps {
 
 export function StatCard({ title, value, icon: Icon, description, loading }: StatCardProps) {
   return (
-    <Card>
+    <Card className="rounded-2xl border-border/70 edge-light">
       <CardContent className="p-6">
-        <div className="flex items-center justify-between">
-          <div className="space-y-1">
+        <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0 space-y-1">
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
             {loading ? (
               <Skeleton className="h-8 w-16" />
             ) : (
-              <p className="text-3xl font-bold text-foreground">{value}</p>
+              <p className="font-display text-3xl font-bold text-foreground tabular-nums">{value}</p>
             )}
             {description && (
               <p className="text-xs text-muted-foreground">{description}</p>
             )}
           </div>
-          <div className="rounded-full bg-primary/10 p-3">
-            <Icon className="h-5 w-5 text-primary" />
+          <div className="shrink-0 rounded-xl border border-border/60 bg-secondary p-3 text-foreground">
+            <Icon className="h-5 w-5" />
           </div>
         </div>
       </CardContent>

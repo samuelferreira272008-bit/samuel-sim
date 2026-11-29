@@ -75,24 +75,35 @@ function DashboardSidebar() {
 }
 
 export function DashboardLayout() {
-  useSEO({ title: "Painel — Samuel Simão", noindex: true });
+  useSEO({ title: "Painel · Samuel Simão", noindex: true });
+  const location = useLocation();
+  const activeItem =
+    sidebarItems.find((item) =>
+      item.url === "/dashboard"
+        ? location.pathname === "/dashboard"
+        : location.pathname.startsWith(item.url),
+    ) ?? sidebarItems[0];
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full">
+      <div className="min-h-[100dvh] flex w-full">
         <DashboardSidebar />
-        <div className="flex-1 flex flex-col">
-          <header className="h-14 flex items-center gap-2 border-b border-border px-4">
-            <SidebarTrigger />
-            <span className="text-sm font-semibold text-foreground">Painel</span>
-            <Button asChild variant="ghost" size="sm" className="ml-auto">
+        <div className="min-w-0 flex-1 flex flex-col">
+          <header className="sticky top-0 z-30 h-14 flex items-center gap-2 border-b border-border/60 bg-background/85 px-4 backdrop-blur-md">
+            <SidebarTrigger className="min-h-[40px] min-w-[40px]" />
+            <div className="flex min-w-0 items-center gap-2 text-sm">
+              <span className="font-semibold text-foreground">Painel</span>
+              <span aria-hidden="true" className="text-border">·</span>
+              <span className="truncate text-muted-foreground">{activeItem.title}</span>
+            </div>
+            <Button asChild variant="ghost" size="sm" className="ml-auto shrink-0">
               <Link to="/">
                 <Home className="mr-2 h-4 w-4" />
-                Site público
+                <span className="hidden sm:inline">Site público</span>
               </Link>
             </Button>
           </header>
-          <main className="flex-1 p-6">
+          <main className="flex-1 p-4 sm:p-6">
             <Outlet />
           </main>
         </div>

@@ -15,7 +15,6 @@ import {
   Smartphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
@@ -308,7 +307,13 @@ export default function ProdutoDetail() {
         <div className="space-y-3">
           <div className="aspect-square overflow-hidden rounded-2xl border border-border/60 bg-muted">
             {main ? (
-              <img src={main} alt={p.name} decoding="async" fetchPriority="high" className="h-full w-full object-cover" />
+              <img
+                src={main}
+                alt={p.name}
+                decoding="async"
+                {...({ fetchpriority: "high" } as Record<string, string>)}
+                className="h-full w-full object-cover"
+              />
             ) : (
               <div className="flex h-full items-center justify-center">
                 <Package className="h-12 w-12 text-muted-foreground" />
@@ -334,14 +339,16 @@ export default function ProdutoDetail() {
         </div>
 
         <div>
-          <Badge variant="secondary">{typeLabels[p.type] ?? "Produto digital"}</Badge>
-          <h1 className="mt-3 text-3xl sm:text-4xl font-bold text-foreground">{p.name}</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            {typeLabels[p.type] ?? "Produto digital"}
+          </p>
+          <h1 className="mt-2.5 text-3xl sm:text-4xl font-bold text-foreground">{p.name}</h1>
           <div className="mt-4 flex flex-wrap items-baseline gap-3">
-            <p className="text-3xl font-bold text-foreground">
+            <p className="text-3xl font-bold text-foreground tabular-nums">
               {formatPrice(p.price, p.currency ?? "AOA")}
             </p>
             {usdPrice > 0 && (
-              <span className="text-sm font-medium text-muted-foreground">
+              <span className="text-sm font-medium text-muted-foreground tabular-nums">
                 (~${usdPrice} USD via PayPal)
               </span>
             )}
@@ -374,7 +381,7 @@ export default function ProdutoDetail() {
                     key={opt.id}
                     type="button"
                     onClick={() => setSelectedMethod(opt.id)}
-                    className={`flex flex-col items-start rounded-xl border p-3 text-left transition-all ${
+                    className={`flex min-h-[44px] flex-col items-start rounded-xl border p-3 text-left transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.98] ${
                       activeOpt
                         ? "border-foreground bg-secondary shadow-xs"
                         : "border-border/70 bg-card/50 hover:border-foreground/40"

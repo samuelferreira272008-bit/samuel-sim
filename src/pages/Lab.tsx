@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { FlaskConical, ExternalLink, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/dashboard/EmptyState";
 import { useSEO } from "@/lib/seo";
@@ -17,6 +16,17 @@ const tierLabel: Record<string, string> = {
   beta: "Beta",
   published: "Estável",
 };
+
+interface LabItemRow {
+  id: string;
+  title: string;
+  status: string;
+  description?: string | null;
+  thumbnail_url?: string | null;
+  video_url?: string | null;
+  transparent_thumbnail?: boolean | null;
+  content_url?: string | null;
+}
 
 export default function Lab() {
   useSEO({
@@ -49,9 +59,8 @@ export default function Lab() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Experimental</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">Lab</h1>
-        <p className="mt-2 text-base sm:text-lg text-muted-foreground">
+        <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">Lab</h1>
+        <p className="mt-2.5 max-w-[60ch] text-base sm:text-lg text-muted-foreground">
           Experiências, protótipos e ideias em desenvolvimento.
         </p>
       </div>
@@ -70,7 +79,7 @@ export default function Lab() {
           />
         ) : (
           <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item: any) => (
+            {(items as LabItemRow[]).map((item) => (
               <GlowCard key={item.id} enableTilt={true} className="flex flex-col justify-between">
                 {(item.thumbnail_url || item.video_url) && (
                   <MediaBlock
@@ -84,10 +93,10 @@ export default function Lab() {
                 )}
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <h3 className="text-base font-bold text-foreground">{item.title}</h3>
-                      <Badge variant="secondary">{tierLabel[item.status] ?? item.status}</Badge>
-                    </div>
+                    <p className="text-xs font-medium text-muted-foreground">
+                      {tierLabel[item.status] ?? item.status}
+                    </p>
+                    <h3 className="mt-1 font-display text-base font-bold text-foreground">{item.title}</h3>
                     {item.description && (
                       <p className="line-clamp-3 text-sm text-muted-foreground leading-relaxed">
                         {item.description}

@@ -1,14 +1,43 @@
-import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 import { Toaster as Sonner, toast } from "sonner";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
+function getResolvedTheme(): "light" | "dark" | "system" {
+  if (typeof document === "undefined") return "system";
+  if (document.documentElement.classList.contains("dark")) return "dark";
+  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
+    return "dark";
+  }
+  return "light";
+}
+
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme();
+  const [theme, setTheme] = useState<ToasterProps["theme"]>(getResolvedTheme);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const sync = () => setTheme(getResolvedTheme());
+    sync();
+
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
+    mq?.addEventListener?.("change", sync);
+
+    return () => {
+      observer.disconnect();
+      mq?.removeEventListener?.("change", sync);
+    };
+  }, []);
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme={theme}
+      richColors
+      offset={24}
+      mobileOffset={16}
       className="toaster group"
       toastOptions={{
         classNames: {

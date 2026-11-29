@@ -15,29 +15,28 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Menu, LogOut, LayoutDashboard, Shield, ChevronDown } from "lucide-react";
-import { Magnetic } from "@/components/visuals/Magnetic";
 
 const primaryNavLinks = [
-  { to: "/", label: "Home" },
-  { to: "/sobre", label: "Sobre" },
+  { to: "/", label: "Início" },
   { to: "/apps", label: "Apps" },
   { to: "/projetos", label: "Projetos" },
   { to: "/produtos", label: "Produtos" },
-  { to: "/empresas", label: "Empresas" },
   { to: "/blog", label: "Blog" },
-  { to: "/contacto", label: "Contacto" },
 ];
 
 const moreNavLinks = [
+  { to: "/sobre", label: "Sobre" },
+  { to: "/empresas", label: "Empresas" },
   { to: "/conteudos", label: "Conteúdos" },
   { to: "/ferramentas", label: "Ferramentas" },
   { to: "/lab", label: "Lab" },
   { to: "/comunidade", label: "Comunidade" },
   { to: "/patrocinar", label: "Planos & Apoio" },
+  { to: "/contacto", label: "Contacto" },
 ];
 
 const allNavLinks = [
-  { to: "/", label: "Home" },
+  { to: "/", label: "Início" },
   { to: "/sobre", label: "Sobre" },
   { to: "/apps", label: "Apps" },
   { to: "/projetos", label: "Projetos" },
@@ -79,22 +78,23 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/75 backdrop-blur-2xl shadow-xs transition-colors">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-        <Magnetic strength={0.15} radius={60}>
-          <Link to="/" className="shrink-0 whitespace-nowrap text-xl font-bold tracking-tight inline-flex min-h-[44px] items-center active:scale-[0.98]">
-            <span className="text-gradient">Samuel</span> <span className="text-foreground">Simão</span>
-          </Link>
-        </Magnetic>
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl transition-colors">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link
+          to="/"
+          className="shrink-0 whitespace-nowrap font-display text-lg sm:text-xl font-bold tracking-tight text-foreground inline-flex min-h-[44px] items-center press-feedback"
+        >
+          Samuel Simão
+        </Link>
 
-        <nav className="hidden items-center gap-0.5 lg:flex min-w-0">
+        <nav aria-label="Navegação principal" className="hidden items-center gap-1 lg:flex min-w-0">
           {primaryNavLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.to === "/"}
-              className="whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground xl:px-3 xl:py-2"
-              activeClassName="text-foreground bg-accent"
+              className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground"
+              activeClassName="text-foreground bg-accent font-semibold"
             >
               {link.label}
             </NavLink>
@@ -104,15 +104,15 @@ export function Navbar() {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors hover:text-foreground xl:px-3 xl:py-2 ${
-                  isMoreActive ? "bg-accent text-foreground" : "text-muted-foreground"
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150 hover:text-foreground ${
+                  isMoreActive ? "bg-accent text-foreground font-semibold" : "text-muted-foreground"
                 }`}
               >
                 Explorar
                 <ChevronDown className="h-3.5 w-3.5 opacity-70" />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-44">
+            <DropdownMenuContent align="start" className="w-48">
               {moreNavLinks.map((link) => (
                 <DropdownMenuItem key={link.to} onClick={() => navigate(link.to)} className="cursor-pointer">
                   {link.label}
@@ -162,11 +162,9 @@ export function Navbar() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Magnetic strength={0.2} radius={70}>
-                <Button variant="default" size="sm" onClick={() => navigate("/login")} className="rounded-xl px-4 font-semibold shadow-xs">
-                  Login
-                </Button>
-              </Magnetic>
+              <Button variant="default" size="sm" onClick={() => navigate("/login")} className="rounded-xl px-4 font-semibold shadow-xs">
+                Login
+              </Button>
             )}
           </div>
 
@@ -177,7 +175,7 @@ export function Navbar() {
                 <span className="sr-only">Abrir menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-80 max-w-[85vw] p-6 overflow-y-auto">
+            <SheetContent side="right" className="w-80 max-w-[85vw] p-6 overflow-y-auto overscroll-contain">
               <SheetHeader>
                 <SheetTitle className="text-left font-bold text-lg">Menu</SheetTitle>
               </SheetHeader>

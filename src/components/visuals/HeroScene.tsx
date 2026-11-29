@@ -41,9 +41,15 @@ export function HeroBubblesBackground() {
     let bubbles: Bubble[] = [];
     let isVisible = true;
     let isPageVisible = typeof document !== "undefined" ? !document.hidden : true;
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const motionMq =
+      typeof window !== "undefined" ? window.matchMedia?.("(prefers-reduced-motion: reduce)") : null;
+    let prefersReducedMotion = Boolean(motionMq?.matches);
+
+    const checkIsDark = () =>
+      typeof document !== "undefined" &&
+      (document.documentElement.classList.contains("dark") ||
+        window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+    let isDark = checkIsDark();
 
     const initBubbles = (w: number, h: number) => {
       const isMobile = w < 640;
@@ -82,13 +88,14 @@ export function HeroBubblesBackground() {
 
     const parent = canvas.parentElement;
     const onMove = (e: MouseEvent) => {
+      if (prefersReducedMotion) return;
       const rect = canvas.getBoundingClientRect();
       pointerRef.current.x = e.clientX - rect.left;
       pointerRef.current.y = e.clientY - rect.top;
       pointerRef.current.active = true;
     };
     const onTouchMove = (e: TouchEvent) => {
-      if (!e.touches[0]) return;
+      if (prefersReducedMotion || !e.touches[0]) return;
       const rect = canvas.getBoundingClientRect();
       pointerRef.current.x = e.touches[0].clientX - rect.left;
       pointerRef.current.y = e.touches[0].clientY - rect.top;
@@ -98,6 +105,7 @@ export function HeroBubblesBackground() {
       pointerRef.current.active = false;
     };
     const onClick = (e: MouseEvent) => {
+      if (prefersReducedMotion) return;
       const rect = canvas.getBoundingClientRect();
       pointerRef.current.ripples.push({
         x: e.clientX - rect.left,
@@ -107,12 +115,10 @@ export function HeroBubblesBackground() {
       });
     };
 
-    if (!prefersReducedMotion) {
-      parent?.addEventListener("mousemove", onMove, { passive: true });
-      parent?.addEventListener("touchmove", onTouchMove, { passive: true });
-      parent?.addEventListener("mouseleave", onLeave);
-      parent?.addEventListener("click", onClick);
-    }
+    parent?.addEventListener("mousemove", onMove, { passive: true });
+    parent?.addEventListener("touchmove", onTouchMove, { passive: true });
+    parent?.addEventListener("mouseleave", onLeave);
+    parent?.addEventListener("click", onClick);
 
     let t = 0;
 
@@ -129,6 +135,10 @@ export function HeroBubblesBackground() {
       const offsetX = (width - (cols - 1) * spacing) / 2;
       const offsetY = (height - (rows - 1) * spacing) / 2;
 
+      const dotActiveColor = isDark ? "rgba(245, 245, 245, 0.38)" : "rgba(15, 15, 15, 0.38)";
+      const dotIdleColor = isDark ? "rgba(245, 245, 245, 0.12)" : "rgba(15, 15, 15, 0.10)";
+      const strokeBaseLightness = isDark ? 88 : 12;
+
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const bx = offsetX + c * spacing;
@@ -142,7 +152,7 @@ export function HeroBubblesBackground() {
           let oy = prefersReducedMotion ? 0 : Math.cos(t + r * 0.35 + c * 0.25) * 1.4;
           let scale = 1;
 
-          if (active && dist < maxRadius && dist > 0.1) {
+          if (!prefersReducedMotion && active && dist < maxRadius && dist > 0.1) {
             const force = Math.pow(1 - dist / maxRadius, 2);
             ox += (dx / dist) * force * 13;
             oy += (dy / dist) * force * 13;
@@ -151,10 +161,7 @@ export function HeroBubblesBackground() {
 
           ctx.beginPath();
           ctx.arc(bx + ox, by + oy, 1.2 * scale, 0, Math.PI * 2);
-          ctx.fillStyle =
-            active && dist < maxRadius
-              ? "rgba(15, 15, 15, 0.38)"
-              : "rgba(15, 15, 15, 0.10)";
+          ctx.fillStyle = !prefersReducedMotion && active && dist < maxRadius ? dotActiveColor : dotIdleColor;
           ctx.fill();
         }
       }
@@ -193,22 +200,22 @@ export function HeroBubblesBackground() {
           b.y,
           b.r,
         );
-        grad.addColorStop(0, `hsla(0, 0%, 100%, ${b.alpha * 1.8})`);
-        grad.addColorStop(0.55, `hsla(0, 0%, ${b.tone}%, ${b.alpha * 0.65})`);
-        grad.addColorStop(1, "hsla(0, 0%, 10%, 0.01)");
+        grad.addColorStop(0, `hsla(0, 0%, 100%, ${isDark ? b.alpha * 1.15 : b.alpha * 1.8})`);
+        grad.addColorStop(0.55, `hsla(0, 0%, ${isDark ? 100 - b.tone : b.tone}%, ${b.alpha * 0.55})`);
+        grad.addColorStop(1, `hsla(0, 0%, ${isDark ? 90 : 10}%, 0.01)`);
 
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
         ctx.fillStyle = grad;
         ctx.fill();
 
-        ctx.strokeStyle = `hsla(0, 0%, 12%, ${b.alpha * 0.75})`;
+        ctx.strokeStyle = `hsla(0, 0%, ${strokeBaseLightness}%, ${b.alpha * 0.6})`;
         ctx.lineWidth = 0.9;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.arc(b.x - b.r * 0.34, b.y - b.r * 0.34, Math.max(1.2, b.r * 0.14), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.85, b.alpha * 3.2)})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.85, b.alpha * 2.8)})`;
         ctx.fill();
       }
 
@@ -222,7 +229,7 @@ export function HeroBubblesBackground() {
         }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(20, 20, 20, ${rp.alpha})`;
+        ctx.strokeStyle = isDark ? `rgba(240, 240, 240, ${rp.alpha})` : `rgba(20, 20, 20, ${rp.alpha})`;
         ctx.lineWidth = 1.25;
         ctx.stroke();
       }
@@ -272,6 +279,29 @@ export function HeroBubblesBackground() {
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
 
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      prefersReducedMotion = e.matches;
+      if (prefersReducedMotion) {
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = 0;
+        }
+        drawFrame();
+      } else {
+        startIfActive();
+      }
+    };
+    motionMq?.addEventListener?.("change", onMotionChange);
+
+    const themeObserver =
+      typeof MutationObserver !== "undefined"
+        ? new MutationObserver(() => {
+            isDark = checkIsDark();
+            if (prefersReducedMotion) drawFrame();
+          })
+        : null;
+    themeObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
     if (prefersReducedMotion) {
       drawFrame();
     } else {
@@ -282,6 +312,8 @@ export function HeroBubblesBackground() {
       if (animId) cancelAnimationFrame(animId);
       io?.disconnect();
       ro?.disconnect();
+      themeObserver?.disconnect();
+      motionMq?.removeEventListener?.("change", onMotionChange);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("resize", resize);
       parent?.removeEventListener("mousemove", onMove);

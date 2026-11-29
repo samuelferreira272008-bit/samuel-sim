@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ExternalLink, FolderOpen } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/dashboard/EmptyState";
@@ -89,10 +88,9 @@ export default function Projetos() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8">
       <div className="mb-6 sm:mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Portfólio</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">Projetos</h1>
-        <p className="mt-2 text-base sm:text-lg text-muted-foreground">
-          Trabalhos, produtos digitais e sistemas práticos construídos por mim com precisão.
+        <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">Projetos</h1>
+        <p className="mt-2.5 max-w-[60ch] text-base sm:text-lg text-muted-foreground">
+          Trabalhos, produtos digitais e sistemas práticos construídos com precisão técnica.
         </p>
       </div>
 
@@ -137,20 +135,19 @@ export default function Projetos() {
               </div>
               <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                    {item.resolvedCategory && (
-                      <Badge variant="secondary" className="text-[11px] font-medium">
-                        {item.resolvedCategory}
-                      </Badge>
-                    )}
-                    {item.status && item.status !== "published" && (
-                      <Badge variant="outline" className="text-[11px] uppercase">
-                        {item.status}
-                      </Badge>
-                    )}
-                  </div>
+                  {(item.resolvedCategory || (item.status && item.status !== "published")) && (
+                    <p className="mb-2 flex flex-wrap items-center gap-x-2 text-xs font-medium text-muted-foreground">
+                      {item.resolvedCategory && <span>{item.resolvedCategory}</span>}
+                      {item.resolvedCategory && item.status && item.status !== "published" && (
+                        <span aria-hidden="true" className="text-border">·</span>
+                      )}
+                      {item.status && item.status !== "published" && (
+                        <span className="capitalize text-foreground">{item.status}</span>
+                      )}
+                    </p>
+                  )}
                   <Link to={`/projetos/${item.id}`} className="group block">
-                    <h3 className="text-lg font-bold text-foreground transition-colors group-hover:text-primary">
+                    <h3 className="font-display text-lg font-bold text-foreground transition-colors group-hover:text-primary">
                       {item.title}
                     </h3>
                   </Link>

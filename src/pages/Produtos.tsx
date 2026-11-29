@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, CreditCard, Package } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/dashboard/EmptyState";
 import { useSEO } from "@/lib/seo";
@@ -70,10 +69,9 @@ export default function Produtos() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Vitrine</p>
-      <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">Produtos & Serviços</h1>
-      <p className="mt-2 text-base sm:text-lg text-muted-foreground">
-        Soluções digitais, templates e consultoria construídas por mim. Aceito Multicaixa Express, BAI Direto e PayPal.
+      <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">Produtos & Serviços</h1>
+      <p className="mt-2.5 max-w-[60ch] text-base sm:text-lg text-muted-foreground">
+        Soluções digitais, templates e consultoria construídas com foco prático. Aceito Multicaixa Express, BAI Direto e PayPal.
       </p>
 
       <div className="mb-8 mt-6 overflow-x-auto pb-1">
@@ -110,21 +108,19 @@ export default function Produtos() {
                         alt={p.name}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover hover-zoom"
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center">
                         <Package className="h-10 w-10 text-muted-foreground/60" />
                       </div>
                     )}
-                    <span className="absolute top-2.5 right-2.5">
-                      <Badge variant="secondary" className="backdrop-blur-md bg-background/85 font-medium text-xs">
-                        {typeLabel[p.type] ?? "Digital"}
-                      </Badge>
-                    </span>
                   </div>
-                  <div className="space-y-2 p-4 sm:p-5">
-                    <h3 className="font-bold text-foreground text-base group-hover:text-primary transition-colors line-clamp-2">
+                  <div className="space-y-1.5 p-4 sm:p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      {typeLabel[p.type] ?? "Digital"}
+                    </p>
+                    <h3 className="font-bold text-foreground text-base group-hover:text-primary transition-colors duration-150 line-clamp-2">
                       {p.name}
                     </h3>
                     {p.description && (
@@ -136,14 +132,14 @@ export default function Produtos() {
                 </div>
                 <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-2 border-t border-border/40 flex items-center justify-between gap-2">
                   <div>
-                    <p className="font-bold text-foreground text-sm">
+                    <p className="font-bold text-foreground text-sm tabular-nums">
                       {formatPrice(p.price, p.currency ?? "AOA")}
                     </p>
                     <p className="inline-flex items-center gap-1 text-[10px] text-muted-foreground mt-0.5">
                       <CreditCard className="h-3 w-3" /> Multicaixa · BAI · PayPal
                     </p>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-[transform,color] duration-150 ease-out-emil shrink-0" />
                 </div>
               </Link>
             </GlowCard>

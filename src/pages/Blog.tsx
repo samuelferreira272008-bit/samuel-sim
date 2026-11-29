@@ -2,12 +2,53 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { useSEO } from "@/lib/seo";
 import { db, repoTypeLabel } from "@/lib/repo";
 import { CURATED_POSTS } from "@/lib/curatedContent";
+
+interface CategoryRow {
+  id: string;
+  name: string;
+}
+
+interface PostQueryRow {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  cover_image: string | null;
+  access_level?: string | null;
+  created_at: string;
+  categories?: { name?: string | null } | null;
+}
+
+interface RepoQueryRow {
+  id: string;
+  title: string;
+  type: string;
+  description?: string | null;
+  body?: string | null;
+  thumbnail_url?: string | null;
+  gallery?: string[] | null;
+  is_premium?: boolean | null;
+  created_at: string;
+  categories?: { name?: string | null } | null;
+}
+
+interface BlogFeedEntry {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  coverImage: string | null;
+  category: string | null;
+  accessLevel: string;
+  createdAt: string;
+  typeBadge: string | null;
+  href: string;
+}
 
 export default function Blog() {
   useSEO({
@@ -49,10 +90,10 @@ export default function Blog() {
 
       const [postsRes, repoRes] = await Promise.all([postsQuery, repoQuery]);
 
-      const selectedCatObj = categories.find((c: any) => c.id === selectedCategory);
+      const selectedCatObj = (categories as CategoryRow[]).find((c) => c.id === selectedCategory);
       const selectedCatName = selectedCatObj ? selectedCatObj.name.toLowerCase() : null;
 
-      const curatedEntries = CURATED_POSTS.filter((p) => {
+      const curatedEntries: BlogFeedEntry[] = CURATED_POSTS.filter((p) => {
         if (!selectedCatName) return true;
         return p.category.toLowerCase() === selectedCatName;
       }).map((p) => ({
@@ -68,7 +109,7 @@ export default function Blog() {
         href: `/blog/${p.slug}`,
       }));
 
-      const postEntries = (postsRes.data ?? []).map((p: any) => ({
+      const postEntries: BlogFeedEntry[] = ((postsRes.data ?? []) as PostQueryRow[]).map((p) => ({
         id: `post-${p.id}`,
         title: p.title,
         slug: p.slug,
@@ -81,7 +122,7 @@ export default function Blog() {
         href: `/blog/${p.slug}`,
       }));
 
-      const repoEntries = (repoRes.data ?? []).map((it: any) => ({
+      const repoEntries: BlogFeedEntry[] = ((repoRes.data ?? []) as RepoQueryRow[]).map((it) => ({
         id: `repo-${it.id}`,
         title: it.title,
         slug: it.id,
@@ -109,8 +150,8 @@ export default function Blog() {
     },
   });
 
-  const filtered = feed.filter(
-    (p: any) =>
+  const filtered = (feed as BlogFeedEntry[]).filter(
+    (p) =>
       p.title.toLowerCase().includes(search.toLowerCase()) ||
       (p.excerpt && p.excerpt.toLowerCase().includes(search.toLowerCase())),
   );
@@ -118,8 +159,8 @@ export default function Blog() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8">
       <div className="mb-8 sm:mb-10">
-        <h1 className="text-3xl sm:text-4xl font-bold text-foreground">Blog</h1>
-        <p className="mt-2 text-base sm:text-lg text-muted-foreground">
+        <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">Blog</h1>
+        <p className="mt-2.5 max-w-[60ch] text-base sm:text-lg text-muted-foreground">
           Artigos, projetos publicados, conteúdos e reflexões sobre tecnologia e desenvolvimento.
         </p>
       </div>
@@ -139,28 +180,26 @@ export default function Blog() {
           <button
             type="button"
             onClick={() => setSelectedCategory(null)}
-            className="inline-flex min-h-[40px] sm:min-h-[32px] items-center rounded-full focus-visible:outline-none"
+            className={`inline-flex min-h-[44px] sm:min-h-[34px] items-center rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-[color,background-color,border-color,transform] duration-150 ease-out-emil active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              selectedCategory === null
+                ? "border-foreground bg-foreground text-background"
+                : "border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+            }`}
           >
-            <Badge
-              variant={selectedCategory === null ? "default" : "outline"}
-              className="cursor-pointer px-3.5 py-1.5 sm:px-2.5 sm:py-0.5 text-xs"
-            >
-              Todos
-            </Badge>
+            Todos
           </button>
-          {categories.map((cat: any) => (
+          {(categories as CategoryRow[]).map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
-              className="inline-flex min-h-[40px] sm:min-h-[32px] items-center rounded-full focus-visible:outline-none"
+              className={`inline-flex min-h-[44px] sm:min-h-[34px] items-center rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-[color,background-color,border-color,transform] duration-150 ease-out-emil active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                selectedCategory === cat.id
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+              }`}
             >
-              <Badge
-                variant={selectedCategory === cat.id ? "default" : "outline"}
-                className="cursor-pointer px-3.5 py-1.5 sm:px-2.5 sm:py-0.5 text-xs"
-              >
-                {cat.name}
-              </Badge>
+              {cat.name}
             </button>
           ))}
         </div>
@@ -170,7 +209,7 @@ export default function Blog() {
       {isLoading ? (
         <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="h-80 animate-pulse rounded-lg bg-muted" />
+            <div key={i} className="h-80 animate-pulse rounded-2xl bg-muted" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
@@ -179,7 +218,7 @@ export default function Blog() {
         </div>
       ) : (
         <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((post: any) => (
+          {filtered.map((post) => (
             <BlogCard
               key={post.id}
               title={post.title}

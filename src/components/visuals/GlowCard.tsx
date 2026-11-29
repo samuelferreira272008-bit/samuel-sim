@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -9,23 +9,34 @@ interface GlowCardProps {
 }
 
 /**
- * Apple-grade 3D Frosted Glass Card with physical spring tilt, specular reflection
- * and tactile micro-depression.
+ * Interactive Card with pointer-fine 3D tilt, specular highlight, and crisp press feedback.
+ * Hover lift & tilt are gated to (hover: hover) and (pointer: fine) devices.
  */
 export function GlowCard({ children, className, enableTilt = true }: GlowCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [canHover, setCanHover] = useState(false);
 
-  // Motion values for smooth 3D tilt
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    setCanHover(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setCanHover(e.matches);
+    mq.addEventListener?.("change", handler);
+    return () => mq.removeEventListener?.("change", handler);
+  }, []);
+
+  const tiltActive = enableTilt && canHover;
+
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  // Apple spring physics (high stiffness, controlled damping)
-  const springConfig = { stiffness: 320, damping: 25, mass: 0.6 };
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), springConfig);
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), springConfig);
+  const springConfig = { stiffness: 360, damping: 28, mass: 0.5 };
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-5, 5]), springConfig);
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!canHover) return;
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -35,20 +46,19 @@ export function GlowCard({ children, className, enableTilt = true }: GlowCardPro
     el.style.setProperty("--mx", `${x}px`);
     el.style.setProperty("--my", `${y}px`);
 
-    if (enableTilt) {
-      // Normalized from -0.5 to 0.5
+    if (tiltActive) {
       mouseX.set(x / rect.width - 0.5);
       mouseY.set(y / rect.height - 0.5);
     }
   };
 
   const handleMouseEnter = () => {
-    setIsHovered(true);
+    if (canHover) setIsHovered(true);
   };
 
   const handleMouseLeave = () => {
     setIsHovered(false);
-    if (enableTilt) {
+    if (tiltActive) {
       mouseX.set(0);
       mouseY.set(0);
     }
@@ -61,37 +71,38 @@ export function GlowCard({ children, className, enableTilt = true }: GlowCardPro
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{
-        rotateX: enableTilt ? rotateX : 0,
-        rotateY: enableTilt ? rotateY : 0,
-        transformStyle: "preserve-3d",
+        rotateX: tiltActive ? rotateX : 0,
+        rotateY: tiltActive ? rotateY : 0,
+        transformStyle: tiltActive ? "preserve-3d" : undefined,
       }}
-      whileHover={{ y: -3 }}
+      whileHover={canHover ? { y: -2 } : undefined}
       whileTap={{ scale: 0.985 }}
-      transition={{ type: "spring", stiffness: 400, damping: 28 }}
+      transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-border/80 bg-card/90 backdrop-blur-xl shadow-xs transition-shadow duration-300 hover:border-foreground/35 hover:shadow-elegant",
+        "group relative overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs transition-[border-color,box-shadow] duration-200 ease-out-emil hover:border-foreground/30 hover:shadow-elegant",
         className,
       )}
     >
-      {/* Specular light flash following cursor */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background:
-            "radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 50%)",
-        }}
-      />
+      {canHover && (
+        <div
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+          style={{
+            background:
+              "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.06), transparent 50%)",
+          }}
+        />
+      )}
 
-      {/* Hairline top specular border (Apple glass bevel) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:via-white/10" />
-
-      {/* Content wrapper with subtle 3D translation */}
       <div
         className="relative"
-        style={{
-          transform: isHovered && enableTilt ? "translateZ(12px)" : "translateZ(0px)",
-          transition: "transform 0.25s ease-out",
-        }}
+        style={
+          tiltActive
+            ? {
+                transform: isHovered ? "translateZ(8px)" : "translateZ(0px)",
+                transition: "transform 180ms cubic-bezier(0.23, 1, 0.32, 1)",
+              }
+            : undefined
+        }
       >
         {children}
       </div>

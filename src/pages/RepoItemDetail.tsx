@@ -14,7 +14,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MediaBlock } from "@/components/media/MediaBlock";
 import { AppRunner } from "@/components/repo/AppRunner";
@@ -116,16 +115,34 @@ export default function RepoItemDetail() {
         <ArrowLeft className="h-4 w-4" /> {repoTypeLabel[it.type] ?? "Voltar"}
       </Link>
 
-      {/* Badges Bar */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <Badge variant="secondary">{repoTypeLabel[it.type] ?? it.type}</Badge>
-        {isApp && <Badge>{formatPrice(it.price)}</Badge>}
-        {it.version && <Badge variant="outline">v{it.version}</Badge>}
-        {it.platforms && <Badge variant="outline">{it.platforms}</Badge>}
+      {/* Metadata Bar */}
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-muted-foreground tabular-nums">
+        <span className="uppercase tracking-[0.18em] font-semibold">{repoTypeLabel[it.type] ?? it.type}</span>
+        {isApp && (
+          <>
+            <span aria-hidden="true" className="text-border">·</span>
+            <span className="font-semibold text-foreground">{formatPrice(it.price)}</span>
+          </>
+        )}
+        {it.version && (
+          <>
+            <span aria-hidden="true" className="text-border">·</span>
+            <span>v{it.version}</span>
+          </>
+        )}
+        {it.platforms && (
+          <>
+            <span aria-hidden="true" className="text-border">·</span>
+            <span>{it.platforms}</span>
+          </>
+        )}
         {hasExecutableUrl && (
-          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-            <AppWindow className="h-3.5 w-3.5 text-foreground" /> Executável por Iframe
-          </span>
+          <>
+            <span aria-hidden="true" className="text-border">·</span>
+            <span className="inline-flex items-center gap-1 text-foreground">
+              <AppWindow className="h-3.5 w-3.5" /> Executável por Iframe
+            </span>
+          </>
         )}
       </div>
 
@@ -184,10 +201,10 @@ export default function RepoItemDetail() {
 
       {/* Dedicated In-Page Iframe App Runner */}
       {hasExecutableUrl && isRunning && (
-        <div className="mt-10 animate-in fade-in slide-in-from-top-4 duration-300">
+        <div className="mt-10 animate-in fade-in slide-in-from-top-4 duration-200 ease-out-emil">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-foreground animate-pulse" />
+              <AppWindow className="h-4 w-4 text-foreground" />
               <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">
                 Ambiente de Execução Ativo
               </h2>
@@ -237,14 +254,14 @@ export default function RepoItemDetail() {
                 key={src}
                 type="button"
                 onClick={() => setActive(src)}
-                className="aspect-video overflow-hidden rounded-xl border border-border transition-all hover:border-foreground/50 hover:shadow-xs"
+                className="group aspect-video overflow-hidden rounded-xl border border-border transition-[border-color,box-shadow] duration-150 ease-out-emil hover:border-foreground/50 hover:shadow-xs"
               >
                 <img
                   src={src}
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                  className="h-full w-full object-cover hover-zoom"
                 />
               </button>
             ))}

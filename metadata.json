@@ -1,5 +1,8 @@
 {
   "name": "Samuel Simão",
   "description": "Plataforma de Samuel Simão para conteúdos, projetos, ferramentas, comunidade e formação em tecnologia.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

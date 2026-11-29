@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { globalSearch, type SearchResult } from "@/lib/search";
 
@@ -62,9 +61,14 @@ export function GlobalSearch() {
 
   return (
     <>
-      <Button variant="outline" className="hidden h-9 px-3 xl:min-w-36 justify-start gap-2 text-muted-foreground lg:inline-flex shrink-0" onClick={() => setOpen(true)}>
-        <Search className="h-4 w-4 shrink-0" />
-        <span className="hidden xl:inline">Procurar...</span>
+      <Button variant="outline" className="hidden h-9 px-3 xl:min-w-40 justify-between gap-2 text-muted-foreground lg:inline-flex shrink-0" onClick={() => setOpen(true)}>
+        <span className="inline-flex items-center gap-2">
+          <Search className="h-4 w-4 shrink-0" />
+          <span className="hidden xl:inline">Procurar...</span>
+        </span>
+        <kbd className="hidden xl:inline-flex items-center rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+          ⌘K
+        </kbd>
       </Button>
       <Button
         variant="ghost"
@@ -76,18 +80,30 @@ export function GlobalSearch() {
         <Search className="h-5 w-5" />
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Pesquisar posts, projetos e produtos..." value={query} onValueChange={setQuery} onKeyDown={(e) => e.key === "Enter" && submitFullSearch()} />
-        <CommandList>
+        <CommandInput
+          placeholder="Pesquisar posts, projetos e produtos..."
+          enterKeyHint="search"
+          value={query}
+          onValueChange={setQuery}
+          onKeyDown={(e) => e.key === "Enter" && submitFullSearch()}
+        />
+        <CommandList className="overscroll-contain">
           <CommandEmpty>{loading ? "A pesquisar..." : "Sem resultados."}</CommandEmpty>
           <CommandGroup heading="Resultados">
             {results.map((result) => (
               <CommandItem key={`${result.type}-${result.id}`} value={`${result.title}-${result.type}`} onSelect={() => goTo(result)}>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
                     <span className="truncate font-medium">{result.title}</span>
-                    <Badge variant="secondary" className="shrink-0">{typeLabel[result.type] ?? result.type}</Badge>
+                    <span className="shrink-0 text-xs text-muted-foreground">
+                      · {typeLabel[result.type] ?? result.type}
+                    </span>
                   </div>
-                  {result.description && <p className="line-clamp-1 text-xs text-muted-foreground">{result.description}</p>}
+                  {result.description && (
+                    <p className="line-clamp-1 text-xs text-muted-foreground [overflow-wrap:anywhere]">
+                      {result.description}
+                    </p>
+                  )}
                 </div>
               </CommandItem>
             ))}

@@ -4,13 +4,20 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+
+interface RecentPurchaseRow {
+  id: string;
+  amount: number | string;
+  status: string;
+  created_at: string;
+  products?: { name?: string | null } | null;
+}
 
 export default function Dashboard() {
   const { user, profile } = useAuth();
   const [stats, setStats] = useState({ purchases: 0, content: 0, certificates: 0 });
   const [loading, setLoading] = useState(true);
-  const [recentPurchases, setRecentPurchases] = useState<any[]>([]);
+  const [recentPurchases, setRecentPurchases] = useState<RecentPurchaseRow[]>([]);
 
   useEffect(() => {
     if (!user) return;
@@ -40,10 +47,10 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">
-          Olá, {displayName} 👋
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
+          Olá, {displayName}
         </h1>
-        <p className="text-muted-foreground">Bem-vindo ao teu painel de controlo.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Bem-vindo ao teu painel de controlo.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -52,9 +59,9 @@ export default function Dashboard() {
         <StatCard title="Certificados" value={stats.certificates} icon={Award} loading={loading} description="Certificados obtidos" />
       </div>
 
-      <Card>
+      <Card className="rounded-2xl border-border/70">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
+          <CardTitle className="flex items-center gap-2 font-display text-lg">
             <Activity className="h-5 w-5" />
             Atividade Recente
           </CardTitle>
@@ -65,20 +72,20 @@ export default function Dashboard() {
           ) : recentPurchases.length === 0 ? (
             <p className="text-sm text-muted-foreground">Sem atividade recente.</p>
           ) : (
-            <div className="space-y-3">
+            <div className="divide-y divide-border/60">
               {recentPurchases.map((p) => (
-                <div key={p.id} className="flex items-center justify-between rounded-lg border border-border p-3">
-                  <div>
-                    <p className="text-sm font-medium text-foreground">{(p.products as any)?.name ?? "Produto"}</p>
-                    <p className="text-xs text-muted-foreground">
+                <div key={p.id} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-foreground">{p.products?.name ?? "Produto"}</p>
+                    <p className="text-xs text-muted-foreground tabular-nums">
                       {new Date(p.created_at).toLocaleDateString("pt-PT")}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-foreground">€{Number(p.amount).toFixed(2)}</span>
-                    <Badge variant={p.status === "completed" ? "default" : "secondary"}>
+                  <div className="flex shrink-0 items-center gap-2.5">
+                    <span className="text-sm font-semibold text-foreground tabular-nums">€{Number(p.amount).toFixed(2)}</span>
+                    <span className="text-xs font-medium text-muted-foreground">
                       {p.status === "completed" ? "Concluída" : p.status === "pending" ? "Pendente" : "Reembolsada"}
-                    </Badge>
+                    </span>
                   </div>
                 </div>
               ))}

@@ -256,11 +256,11 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-6 lg:grid-cols-12">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {/* Primary Wide Spotlight: Apps & Programas (7 cols) */}
           <Link
             to="/apps"
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-6 sm:p-8 edge-light transition-[border-color,transform] duration-200 ease-out-emil hover:border-foreground/35 active:scale-[0.99] md:col-span-6 lg:col-span-7"
+            className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-6 sm:p-8 edge-light transition-[border-color,transform] duration-200 ease-out-emil hover:border-foreground/35 active:scale-[0.99] sm:col-span-2 lg:col-span-7"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
@@ -298,7 +298,7 @@ export default function Home() {
           {/* Inverted High-Contrast Card: Projetos (5 cols) */}
           <Link
             to="/projetos"
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-foreground bg-foreground p-6 sm:p-8 text-background transition-[opacity,transform] duration-200 ease-out-emil hover:opacity-95 active:scale-[0.99] md:col-span-6 lg:col-span-5"
+            className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-foreground bg-foreground p-6 sm:p-8 text-background transition-[opacity,transform] duration-200 ease-out-emil hover:opacity-95 active:scale-[0.99] sm:col-span-2 lg:col-span-5"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
@@ -320,10 +320,10 @@ export default function Home() {
             </div>
           </Link>
 
-          {/* Row 2: 3 Balanced Columns (4 cols each) */}
+          {/* Row 2: 3 Balanced Columns (4 cols each on desktop, 2-up on tablet) */}
           <Link
             to="/produtos"
-            className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 edge-light transition-[border-color,transform] duration-200 ease-out-emil hover:border-foreground/35 active:scale-[0.99] md:col-span-2 lg:col-span-4"
+            className="group flex min-w-0 flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 edge-light transition-[border-color,transform] duration-200 ease-out-emil hover:border-foreground/35 active:scale-[0.99] lg:col-span-4"
           >
             <div>
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-foreground">
@@ -342,7 +342,7 @@ export default function Home() {
 
           <Link
             to="/blog"
-            className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 edge-light transition-[border-color,transform] duration-200 ease-out-emil hover:border-foreground/35 active:scale-[0.99] md:col-span-2 lg:col-span-4"
+            className="group flex min-w-0 flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 edge-light transition-[border-color,transform] duration-200 ease-out-emil hover:border-foreground/35 active:scale-[0.99] lg:col-span-4"
           >
             <div>
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-foreground">
@@ -359,7 +359,7 @@ export default function Home() {
             </div>
           </Link>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-border/80 bg-secondary/40 p-6 md:col-span-2 lg:col-span-4">
+          <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-border/80 bg-secondary/40 p-6 sm:col-span-2 lg:col-span-4">
             <div>
               <div className="flex items-center gap-2 text-foreground">
                 <FlaskConical className="h-5 w-5" />
@@ -370,12 +370,12 @@ export default function Home() {
                 Experiências em estado alpha, protótipos de investigação e utilitários recomendados para programadores.
               </p>
             </div>
-            <div className="mt-5 flex items-center gap-4 text-sm font-medium">
-              <Link to="/lab" className="inline-flex items-center text-foreground hover:underline">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium">
+              <Link to="/lab" className="inline-flex min-h-[36px] items-center text-foreground hover:underline">
                 Abrir Lab <ArrowRight className="ml-1 h-3.5 w-3.5" />
               </Link>
               <span aria-hidden="true" className="text-border">·</span>
-              <Link to="/ferramentas" className="inline-flex items-center text-muted-foreground hover:text-foreground">
+              <Link to="/ferramentas" className="inline-flex min-h-[36px] items-center text-muted-foreground hover:text-foreground">
                 Ferramentas <ArrowRight className="ml-1 h-3.5 w-3.5" />
               </Link>
             </div>
@@ -384,7 +384,7 @@ export default function Home() {
           {/* Row 3: 2 Complementary Halves (6 cols each) */}
           <Link
             to="/empresas"
-            className="group flex items-start justify-between gap-4 rounded-2xl border border-border/80 bg-card p-6 edge-light transition-[border-color,transform] duration-200 ease-out-emil hover:border-foreground/35 active:scale-[0.99] md:col-span-3 lg:col-span-6"
+            className="group flex min-w-0 items-start justify-between gap-4 rounded-2xl border border-border/80 bg-card p-6 edge-light transition-[border-color,transform] duration-200 ease-out-emil hover:border-foreground/35 active:scale-[0.99] lg:col-span-6"
           >
             <div className="min-w-0">
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-foreground">
@@ -398,7 +398,7 @@ export default function Home() {
             <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-[transform,color] duration-150 ease-out-emil group-hover:translate-x-1 group-hover:text-foreground" />
           </Link>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 edge-light md:col-span-3 lg:col-span-6">
+          <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 edge-light lg:col-span-6">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
@@ -449,7 +449,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {featuredProject && (
                 <Link
                   to={`/projetos/${featuredProject.id}`}
@@ -576,8 +576,8 @@ export default function Home() {
       )}
 
       {/* 4. Resolving Conversion Band */}
-      <section id="acesso" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-foreground px-6 py-12 text-background sm:px-14 sm:py-16">
+      <section id="acesso" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-foreground px-5 py-9 text-background sm:px-14 sm:py-16">
           <div className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-8 lg:max-w-none lg:flex-row lg:items-center">
             <div className="max-w-xl">
               <h2 className="font-display text-2xl font-bold tracking-tight text-background sm:text-4xl">

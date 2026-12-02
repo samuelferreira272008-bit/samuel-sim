@@ -58,14 +58,14 @@ export default function AdminLogs() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground">System Logs</h1>
-          <p className="text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground">System Logs</h1>
+          <p className="text-sm text-muted-foreground">
             Eventos automáticos disparados pelo sistema (emails, webhooks, etc.)
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={load} disabled={loading}>
+        <Button variant="outline" size="sm" onClick={load} disabled={loading} className="min-h-[40px]">
           <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} />
           Atualizar
         </Button>
@@ -85,15 +85,15 @@ export default function AdminLogs() {
         <div className="space-y-3">
           {rows.map((r) => (
             <Card key={r.id}>
-              <CardHeader className="flex flex-row items-start justify-between gap-4 pb-3">
-                <div className="space-y-1">
-                  <CardTitle className="text-base flex items-center gap-2">
-                    <code className="text-sm font-mono">{r.event_type}</code>
+              <CardHeader className="flex flex-col sm:flex-row items-start justify-between gap-3 pb-3">
+                <div className="min-w-0 space-y-1">
+                  <CardTitle className="text-base flex flex-wrap items-center gap-2">
+                    <code className="text-sm font-mono break-all">{r.event_type}</code>
                     <Badge variant={STATUS_VARIANT[r.status] ?? "outline"}>
                       {r.status}
                     </Badge>
                   </CardTitle>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-muted-foreground tabular-nums">
                     {format(new Date(r.created_at), "dd/MM/yyyy HH:mm:ss")}
                   </p>
                 </div>

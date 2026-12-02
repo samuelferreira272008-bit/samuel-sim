@@ -257,27 +257,28 @@ export default function AdminConteudo() {
         <div className="space-y-3">
           {posts.map((post: any) => (
             <Card key={post.id}>
-              <CardContent className="flex items-center justify-between p-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-medium text-foreground">{post.title}</h3>
+              <CardContent className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 p-4">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-medium text-foreground break-words">{post.title}</h3>
                     <Badge variant={post.published ? "default" : "secondary"}>
                       {post.published ? "Publicado" : "Rascunho"}
                     </Badge>
                     <Badge variant="outline">{post.content_type ?? "blog"}</Badge>
                     {post.categories?.name && <Badge variant="outline">{post.categories.name}</Badge>}
                   </div>
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-1 truncate text-xs text-muted-foreground">
                     /{post.slug} · {new Date(post.created_at).toLocaleDateString("pt-PT")}
                   </p>
                 </div>
-                <div className="flex gap-2">
-                  <Button variant="ghost" size="icon" onClick={() => openEdit(post)}>
+                <div className="flex shrink-0 gap-1">
+                  <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => openEdit(post)}>
                     <Pencil className="h-4 w-4" />
                   </Button>
                   <Button
                     variant="ghost"
                     size="icon"
+                    className="h-10 w-10"
                     title="Eliminar"
                     onClick={() => deletePost.mutate(post.id)}
                   >

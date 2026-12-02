@@ -79,38 +79,38 @@ export default function EmpresaDetail() {
 
   return (
     <div className="bg-mesh">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <Button asChild variant="ghost" size="sm" className="mb-6">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:py-16 sm:px-6 lg:px-8">
+        <Button asChild variant="ghost" size="sm" className="mb-5 min-h-[40px]">
           <Link to="/empresas"><ArrowLeft className="mr-2 h-4 w-4" />Empresas</Link>
         </Button>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-          className="grid gap-10 lg:grid-cols-[1.3fr_1fr]"
+          initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+          className="grid gap-8 sm:gap-10 lg:grid-cols-[1.3fr_1fr]"
         >
-          <div>
+          <div className="min-w-0">
             {(business.cover_url || business.video_url) && (
               <MediaBlock
                 imageUrl={business.cover_url}
                 videoUrl={business.video_url}
                 aspect="aspect-video"
-                className="mb-8"
+                className="mb-6 sm:mb-8"
               />
             )}
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               {business.logo_url && (
-                <img src={business.logo_url} alt="" className="h-16 w-16 rounded-xl border border-border bg-checker object-contain p-1" />
+                <img src={business.logo_url} alt="" className="h-16 w-16 shrink-0 rounded-xl border border-border bg-checker object-contain p-1" />
               )}
-              <div>
-                <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{business.name}</h1>
-                {business.tagline && <p className="mt-1 text-lg text-muted-foreground">{business.tagline}</p>}
+              <div className="min-w-0">
+                <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl break-words">{business.name}</h1>
+                {business.tagline && <p className="mt-1 text-base sm:text-lg text-muted-foreground">{business.tagline}</p>}
               </div>
             </div>
             {business.description && (
-              <p className="mt-6 whitespace-pre-line text-base leading-relaxed text-muted-foreground">{business.description}</p>
+              <p className="mt-5 sm:mt-6 whitespace-pre-line text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{business.description}</p>
             )}
             {business.website && (
-              <Button asChild variant="outline" className="mt-6">
+              <Button asChild variant="outline" className="mt-6 min-h-[44px] w-full sm:w-auto rounded-xl">
                 <a href={business.website} target="_blank" rel="noopener noreferrer">
                   Visitar site <ExternalLink className="ml-2 h-4 w-4" />
                 </a>
@@ -118,7 +118,7 @@ export default function EmpresaDetail() {
             )}
           </div>
 
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {business.mission && (
               <Card><CardContent className="p-6">
                 <div className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-foreground">

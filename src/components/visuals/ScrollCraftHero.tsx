@@ -97,24 +97,24 @@ export function ScrollCraftHero({
       <HeroBubblesBackground />
       <div aria-hidden="true" className="sc-grain pointer-events-none absolute inset-0 z-[1]" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-12 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8 lg:pt-20 lg:pb-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8 lg:pt-20 lg:pb-20">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
           {/* Editorial 1x Copy Column — Instant legibility, zero blocking fade */}
           <div className="min-w-0">
             <p className="font-mono text-xs font-medium tracking-[0.14em] text-muted-foreground">
               {headline}
             </p>
 
-            <h1 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[4.5rem] lg:leading-[0.98] break-words">
+            <h1 className="mt-3 sm:mt-4 font-display text-4xl font-extrabold tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[4.5rem] lg:leading-[0.98] break-words">
               {fullName}
             </h1>
 
-            <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-4 sm:mt-5 max-w-[58ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
               {bioSummary}
             </p>
 
             {/* Clean inline metadata strip */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-xs sm:text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
                 {location}
@@ -193,7 +193,7 @@ export function ScrollCraftHero({
           </div>
 
           {/* Plane 2 & 3: Layered Portrait Midground + Overlapping Foreground Live Card */}
-          <div className="relative mx-auto w-full max-w-[380px] lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[380px] lg:max-w-none min-w-0">
             {/* Plane 2: Architectural Portrait Plate */}
             <div
               className="relative overflow-hidden rounded-3xl border border-border/80 bg-card p-2 edge-light will-change-transform"
@@ -201,7 +201,7 @@ export function ScrollCraftHero({
                 transform: "translate3d(0, calc(var(--hero-p, 0) * -28px), 0)",
               }}
             >
-              <div className="relative aspect-[4/4.6] sm:aspect-[4/4.8] w-full overflow-hidden rounded-2xl bg-secondary">
+              <div className="relative aspect-[4/4.4] sm:aspect-[4/4.8] w-full overflow-hidden rounded-2xl bg-secondary">
                 <img
                   src={resolvedPortrait}
                   alt={fullName}
@@ -221,7 +221,7 @@ export function ScrollCraftHero({
             {spotlight && (
               <Link
                 to={spotlight.href}
-                className="group relative -mt-10 mx-3 sm:mx-0 sm:absolute sm:-bottom-5 sm:-left-6 sm:right-8 z-20 block rounded-2xl border border-border/90 bg-background/95 p-4 edge-light backdrop-blur-xl transition-[border-color,box-shadow] duration-150 ease-out-emil hover:border-foreground/40 will-change-transform"
+                className="group relative -mt-8 mx-2 sm:mx-0 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-6 sm:right-8 z-20 block rounded-2xl border border-border/90 bg-background/95 p-3.5 sm:p-4 edge-light backdrop-blur-xl transition-[border-color,box-shadow] duration-150 ease-out-emil hover:border-foreground/40 will-change-transform"
                 style={{
                   transform: "translate3d(0, calc(var(--hero-p, 0) * 16px), 0)",
                 }}

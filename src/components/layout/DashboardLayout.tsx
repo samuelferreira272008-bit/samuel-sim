@@ -86,24 +86,24 @@ export function DashboardLayout() {
 
   return (
     <SidebarProvider>
-      <div className="min-h-[100dvh] flex w-full">
+      <div className="min-h-[100dvh] flex w-full overflow-x-clip">
         <DashboardSidebar />
         <div className="min-w-0 flex-1 flex flex-col">
-          <header className="sticky top-0 z-30 h-14 flex items-center gap-2 border-b border-border/60 bg-background/85 px-4 backdrop-blur-md">
-            <SidebarTrigger className="min-h-[40px] min-w-[40px]" />
+          <header className="sticky top-0 z-30 h-14 flex items-center gap-2 border-b border-border/60 bg-background/85 px-3 sm:px-4 backdrop-blur-md">
+            <SidebarTrigger className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px]" />
             <div className="flex min-w-0 items-center gap-2 text-sm">
-              <span className="font-semibold text-foreground">Painel</span>
-              <span aria-hidden="true" className="text-border">·</span>
+              <span className="font-semibold text-foreground shrink-0">Painel</span>
+              <span aria-hidden="true" className="text-border shrink-0">·</span>
               <span className="truncate text-muted-foreground">{activeItem.title}</span>
             </div>
-            <Button asChild variant="ghost" size="sm" className="ml-auto shrink-0">
+            <Button asChild variant="ghost" size="sm" className="ml-auto shrink-0 min-h-[40px]">
               <Link to="/">
-                <Home className="mr-2 h-4 w-4" />
+                <Home className="h-4 w-4 sm:mr-2" />
                 <span className="hidden sm:inline">Site público</span>
               </Link>
             </Button>
           </header>
-          <main className="flex-1 p-4 sm:p-6">
+          <main className="min-w-0 flex-1 p-4 sm:p-6">
             <Outlet />
           </main>
         </div>

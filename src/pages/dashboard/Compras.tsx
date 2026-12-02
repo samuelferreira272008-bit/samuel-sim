@@ -55,18 +55,18 @@ export default function Compras() {
               const s = statusMap[p.status] ?? statusMap.pending;
               const product = p.products as any;
               return (
-                <div key={p.id} className="flex items-center justify-between rounded-lg border border-border p-4">
-                  <div className="space-y-1">
-                    <p className="text-sm font-medium text-foreground">{product?.name ?? "Produto"}</p>
-                    <p className="text-xs text-muted-foreground">
+                <div key={p.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-border p-4">
+                  <div className="min-w-0 space-y-1">
+                    <p className="truncate text-sm font-medium text-foreground">{product?.name ?? "Produto"}</p>
+                    <p className="text-xs text-muted-foreground tabular-nums">
                       {new Date(p.created_at).toLocaleDateString("pt-PT")} · {product?.type ?? "digital"}
                     </p>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm font-semibold text-foreground">€{Number(p.amount).toFixed(2)}</span>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span className="text-sm font-semibold text-foreground tabular-nums">€{Number(p.amount).toFixed(2)}</span>
                     <Badge variant={s.variant}>{s.label}</Badge>
                     {p.status === "completed" && (
-                      <Button variant="ghost" size="icon" className="h-8 w-8">
+                      <Button variant="ghost" size="icon" className="h-9 w-9">
                         <ExternalLink className="h-4 w-4" />
                       </Button>
                     )}

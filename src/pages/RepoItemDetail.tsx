@@ -146,11 +146,11 @@ export default function RepoItemDetail() {
         )}
       </div>
 
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+      <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-5xl break-words">
         {it.title}
       </h1>
       {it.description && (
-        <p className="mt-3 sm:mt-4 text-base sm:text-lg leading-relaxed text-muted-foreground">{it.description}</p>
+        <p className="mt-3 sm:mt-4 text-base sm:text-lg leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{it.description}</p>
       )}
 
       {/* Main Action Buttons */}
@@ -202,10 +202,10 @@ export default function RepoItemDetail() {
       {/* Dedicated In-Page Iframe App Runner */}
       {hasExecutableUrl && isRunning && (
         <div className="mt-10 animate-in fade-in slide-in-from-top-4 duration-200 ease-out-emil">
-          <div className="mb-3 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <AppWindow className="h-4 w-4 text-foreground" />
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <AppWindow className="h-4 w-4 shrink-0 text-foreground" />
+              <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-foreground truncate">
                 Ambiente de Execução Ativo
               </h2>
             </div>
@@ -213,7 +213,7 @@ export default function RepoItemDetail() {
               variant="ghost"
               size="sm"
               onClick={() => setIsRunning(false)}
-              className="text-xs text-muted-foreground hover:text-foreground"
+              className="min-h-[36px] text-xs text-muted-foreground hover:text-foreground shrink-0"
             >
               Fechar Player
             </Button>

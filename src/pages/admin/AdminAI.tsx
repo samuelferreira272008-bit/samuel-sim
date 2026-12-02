@@ -112,7 +112,7 @@ export default function AdminAI() {
       </div>
 
       {/* Metrics Strip */}
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
         <MetricCard
           title="Modo de publicação"
           value={
@@ -139,7 +139,7 @@ export default function AdminAI() {
       {status?.migrationPending && (
         <div className="flex items-start gap-3 rounded-lg border border-border bg-muted/30 p-4 text-xs text-muted-foreground">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-foreground" />
-          <div>
+          <div className="min-w-0 [overflow-wrap:anywhere]">
             <p className="font-semibold text-foreground">
               Migração SQL pendente no Supabase para Tokens MCP e Auditoria
             </p>
@@ -156,7 +156,7 @@ export default function AdminAI() {
       {/* Segmented Navigation */}
       <nav
         aria-label="Secções do Gestor IA"
-        className="flex flex-wrap gap-1.5 rounded-lg border border-border bg-muted/30 p-1.5"
+        className="flex overflow-x-auto gap-1.5 rounded-lg border border-border bg-muted/30 p-1.5"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -166,13 +166,13 @@ export default function AdminAI() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex min-h-[44px] items-center gap-2 rounded-md px-3.5 text-sm font-medium transition-colors ${
+              className={`flex min-h-[44px] shrink-0 whitespace-nowrap items-center gap-2 rounded-md px-3.5 text-sm font-medium transition-colors ${
                 active
                   ? "bg-background text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-4 w-4 shrink-0" />
               <span>{tab.label}</span>
             </button>
           );

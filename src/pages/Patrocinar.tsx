@@ -286,28 +286,28 @@ export default function Patrocinar() {
       {/* Background subtle ambient mesh */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-foreground/[0.03] to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8 lg:py-24">
         {/* Header Section */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
             Apoio & Parcerias
           </p>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance">
+          <h1 className="mt-3 sm:mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance">
             Planos de Patrocínio & Apoio
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          <p className="mt-3 sm:mt-4 text-base leading-relaxed text-muted-foreground sm:text-xl">
             {settings?.sponsorship_message ??
               "O teu apoio sustenta a criação de ferramentas livres, cursos gratuitos e ecossistemas abertos para a comunidade de tecnologia em Angola e no mundo."}
           </p>
 
           {/* Interactive Controls Bar: Cadence & Currency */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             {/* Cadence switch */}
-            <div className="inline-flex items-center rounded-xl border border-border bg-card p-1 shadow-sm">
+            <div className="inline-flex max-w-full flex-wrap justify-center items-center rounded-xl border border-border bg-card p-1 shadow-sm">
               <button
                 type="button"
                 onClick={() => setCadence("monthly")}
-                className={`min-h-[44px] sm:min-h-[36px] rounded-lg px-4 py-2 sm:py-1.5 text-sm font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] whitespace-nowrap ${
+                className={`min-h-[44px] sm:min-h-[36px] rounded-lg px-3 sm:px-4 py-2 sm:py-1.5 text-xs sm:text-sm font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] whitespace-nowrap ${
                   cadence === "monthly"
                     ? "bg-foreground text-background shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -318,7 +318,7 @@ export default function Patrocinar() {
               <button
                 type="button"
                 onClick={() => setCadence("annual")}
-                className={`inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg px-4 py-2 sm:py-1.5 text-sm font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] whitespace-nowrap ${
+                className={`inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg px-3 sm:px-4 py-2 sm:py-1.5 text-xs sm:text-sm font-medium transition-[color,background-color,box-shadow,transform] duration-150 ease-out-emil active:scale-[0.97] whitespace-nowrap ${
                   cadence === "annual"
                     ? "bg-foreground text-background shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -361,7 +361,7 @@ export default function Patrocinar() {
         </div>
 
         {/* Pricing Cards Grid with Distinct Hierarchy */}
-        <div className="mt-16 grid gap-8 lg:grid-cols-3 lg:items-stretch">
+        <div className="mt-12 sm:mt-16 grid gap-6 sm:gap-8 lg:grid-cols-3 lg:items-stretch">
           {PLANS.map((plan) => {
             const isPopular = plan.popular;
             const priceData = plan.prices[currency];
@@ -378,7 +378,7 @@ export default function Patrocinar() {
             return (
               <div
                 key={plan.id}
-                className={`relative flex flex-col justify-between rounded-3xl border transition-[border-color,background-color,box-shadow] duration-200 ease-out-emil ${
+                className={`relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border transition-[border-color,background-color,box-shadow] duration-200 ease-out-emil ${
                   isPopular
                     ? "border-foreground bg-card shadow-glow ring-1 ring-foreground/20 lg:-translate-y-3 z-10"
                     : "border-border/80 bg-card/60 hover:border-foreground/40 hover:bg-card"
@@ -386,12 +386,12 @@ export default function Patrocinar() {
               >
                 {/* Popular Banner */}
                 {isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full border border-foreground/30 bg-foreground px-4 py-0.5 text-[11px] font-bold uppercase tracking-wider text-background shadow-md">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-foreground/30 bg-foreground px-3.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-background shadow-md">
                     Mais Escolhido · Criador
                   </div>
                 )}
 
-                <div className="p-8 sm:p-10">
+                <div className="p-6 sm:p-10">
                   {/* Plan Identification */}
                   <div className="flex items-center justify-between">
                     <div>
@@ -443,7 +443,7 @@ export default function Patrocinar() {
                 </div>
 
                 {/* Card CTA Footer */}
-                <div className="p-8 pt-0 sm:p-10 sm:pt-0">
+                <div className="p-6 pt-0 sm:p-10 sm:pt-0">
                   <Button
                     type="button"
                     onClick={() => handleOpenPlan(plan)}
@@ -643,8 +643,8 @@ export default function Patrocinar() {
         </section>
 
         {/* Current Sponsors Section (Social Proof) */}
-        <section className="mt-28">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <section className="mt-16 sm:mt-28">
+          <div className="flex flex-col items-start sm:items-center justify-between gap-4 sm:flex-row">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
                 Comunidade Ativa
@@ -699,7 +699,7 @@ export default function Patrocinar() {
                     type="button"
                     onClick={() => handleOpenPlan(PLANS[1])}
                     size="sm"
-                    className="mt-6"
+                    className="mt-6 min-h-[44px]"
                   >
                     Tornar-me Apoiante
                   </Button>
@@ -746,24 +746,24 @@ export default function Patrocinar() {
         </section>
 
         {/* FAQs Section */}
-        <section className="mt-28 mx-auto max-w-3xl">
+        <section className="mt-16 sm:mt-28 mx-auto max-w-3xl">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
               Dúvidas Frequentes
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+            <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
               Perguntas & Respostas
             </h2>
           </div>
 
-          <Accordion type="single" collapsible className="mt-10 w-full space-y-3">
+          <Accordion type="single" collapsible className="mt-8 sm:mt-10 w-full space-y-3">
             {FAQS.map((faq, idx) => (
               <AccordionItem
                 key={idx}
                 value={`item-${idx}`}
-                className="rounded-2xl border border-border bg-card px-5"
+                className="rounded-2xl border border-border bg-card px-4 sm:px-5"
               >
-                <AccordionTrigger className="text-base font-semibold text-foreground hover:no-underline py-4">
+                <AccordionTrigger className="text-left text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4">
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-4">
@@ -775,21 +775,21 @@ export default function Patrocinar() {
         </section>
 
         {/* Final CTA Bar */}
-        <div className="mt-24 rounded-3xl border border-border bg-secondary/60 p-8 sm:p-12 text-center">
+        <div className="mt-16 sm:mt-24 rounded-2xl sm:rounded-3xl border border-border bg-secondary/60 p-6 sm:p-12 text-center">
           <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
             Precisas de uma proposta personalizada para a tua empresa?
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Se procuras patrocínio institucional de eventos, formações corporativas fechadas ou desenvolvimento de soluções dedicadas no Lab, entra em contacto direto.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg">
+          <div className="mt-6 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
+            <Button asChild size="lg" className="min-h-[46px] w-full sm:w-auto">
               <Link to="/contacto">
                 Falar com Samuel Simão <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             {profile?.whatsapp && (
-              <Button asChild variant="outline" size="lg" className="border-border">
+              <Button asChild variant="outline" size="lg" className="min-h-[46px] w-full sm:w-auto border-border">
                 <a
                   href={whatsappHref(
                     profile.whatsapp,

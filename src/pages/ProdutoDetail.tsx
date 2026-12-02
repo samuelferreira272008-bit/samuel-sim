@@ -296,15 +296,15 @@ export default function ProdutoDetail() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
       <Link
         to="/produtos"
-        className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="mb-5 sm:mb-6 inline-flex min-h-[40px] items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" /> Produtos
       </Link>
-      <div className="grid gap-10 lg:grid-cols-2">
-        <div className="space-y-3">
+      <div className="grid gap-8 sm:gap-10 lg:grid-cols-2">
+        <div className="min-w-0 space-y-3">
           <div className="aspect-square overflow-hidden rounded-2xl border border-border/60 bg-muted">
             {main ? (
               <img
@@ -321,7 +321,7 @@ export default function ProdutoDetail() {
             )}
           </div>
           {images.length > 1 && (
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
               {images.map((src) => (
                 <button
                   key={src}
@@ -338,11 +338,11 @@ export default function ProdutoDetail() {
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
             {typeLabels[p.type] ?? "Produto digital"}
           </p>
-          <h1 className="mt-2.5 text-3xl sm:text-4xl font-bold text-foreground">{p.name}</h1>
+          <h1 className="mt-2.5 text-2xl sm:text-4xl font-bold text-foreground break-words">{p.name}</h1>
           <div className="mt-4 flex flex-wrap items-baseline gap-3">
             <p className="text-3xl font-bold text-foreground tabular-nums">
               {formatPrice(p.price, p.currency ?? "AOA")}
@@ -398,20 +398,20 @@ export default function ProdutoDetail() {
             </div>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button size="lg" onClick={() => openCheckout(selectedMethod)} className="rounded-xl font-semibold">
+          <div className="mt-7 flex flex-col sm:flex-row flex-wrap gap-3">
+            <Button size="lg" onClick={() => openCheckout(selectedMethod)} className="min-h-[46px] w-full sm:w-auto rounded-xl font-semibold">
               <CreditCard className="mr-2 h-4 w-4" />
               Pagar com {methodLabel}
             </Button>
             {p.checkout_url && (
-              <Button size="lg" variant="outline" asChild className="rounded-xl">
+              <Button size="lg" variant="outline" asChild className="min-h-[46px] w-full sm:w-auto rounded-xl">
                 <a href={p.checkout_url} target="_blank" rel="noopener noreferrer">
                   Checkout Externo <ExternalLink className="ml-2 h-4 w-4" />
                 </a>
               </Button>
             )}
             {waQuick && (
-              <Button size="lg" variant="outline" asChild className="rounded-xl">
+              <Button size="lg" variant="outline" asChild className="min-h-[46px] w-full sm:w-auto rounded-xl">
                 <a href={waQuick} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="mr-2 h-4 w-4" /> Pedir pelo WhatsApp
                 </a>
@@ -477,19 +477,19 @@ export default function ProdutoDetail() {
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-2">
                 {waOrderConfirm && (
-                  <Button asChild className="flex-1">
+                  <Button asChild className="min-h-[44px] w-full sm:w-auto sm:flex-1">
                     <a href={waOrderConfirm} target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="mr-2 h-4 w-4" />
-                      Enviar Comprovativo / Confirmar no WhatsApp
+                      <MessageCircle className="mr-2 h-4 w-4 shrink-0" />
+                      Enviar Comprovativo no WhatsApp
                     </a>
                   </Button>
                 )}
                 {selectedMethod === "paypal" && p.checkout_url && (
-                  <Button variant="outline" asChild className="flex-1">
+                  <Button variant="outline" asChild className="min-h-[44px] w-full sm:w-auto sm:flex-1">
                     <a href={p.checkout_url} target="_blank" rel="noopener noreferrer">
-                      Ir para PayPal <ExternalLink className="ml-2 h-4 w-4" />
+                      Ir para PayPal <ExternalLink className="ml-2 h-4 w-4 shrink-0" />
                     </a>
                   </Button>
                 )}

@@ -177,26 +177,28 @@ export default function AdminProjetos() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <Boxes className="h-6 w-6" /> Repositórios
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+            <Boxes className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" /> Repositórios
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">Apps e programas, projetos, conteúdos, ferramentas e lab. Projetos e conteúdos aparecem automaticamente no blog.</p>
         </div>
-        <Button onClick={openCreate} className="gap-2">
+        <Button onClick={openCreate} className="gap-2 w-full sm:w-auto min-h-[44px] sm:min-h-[40px]">
           <Plus className="h-4 w-4" /> Novo {typeLabel[tab]}
         </Button>
       </div>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as ItemType)}>
-        <TabsList>
-          <TabsTrigger value="app">Apps & Programas</TabsTrigger>
-          <TabsTrigger value="project">Projetos</TabsTrigger>
-          <TabsTrigger value="content">Conteúdos</TabsTrigger>
-          <TabsTrigger value="tool">Ferramentas</TabsTrigger>
-          <TabsTrigger value="lab">Lab</TabsTrigger>
-        </TabsList>
+        <div className="w-full overflow-x-auto pb-1">
+          <TabsList className="inline-flex w-max sm:w-auto">
+            <TabsTrigger value="app">Apps & Programas</TabsTrigger>
+            <TabsTrigger value="project">Projetos</TabsTrigger>
+            <TabsTrigger value="content">Conteúdos</TabsTrigger>
+            <TabsTrigger value="tool">Ferramentas</TabsTrigger>
+            <TabsTrigger value="lab">Lab</TabsTrigger>
+          </TabsList>
+        </div>
       </Tabs>
 
       {isLoading ? (
@@ -207,20 +209,20 @@ export default function AdminProjetos() {
         <div className="space-y-3">
           {items.map((it: any) => (
             <Card key={it.id}>
-              <CardContent className="flex items-center justify-between gap-4 p-4">
-                {it.thumbnail_url && <img src={it.thumbnail_url} alt="" className="h-14 w-14 rounded-md object-cover" />}
-                <div className="flex-1">
+              <CardContent className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4 p-4">
+                {it.thumbnail_url && <img src={it.thumbnail_url} alt="" className="h-14 w-14 shrink-0 rounded-md object-cover" />}
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-medium text-foreground">{it.title}</h3>
+                    <h3 className="font-medium text-foreground break-words">{it.title}</h3>
                     <Badge variant="outline">{statusOptions.find(s => s.value === it.status)?.label ?? it.status}</Badge>
                     {it.is_premium && <Badge>Premium</Badge>}
                     {it.categories?.name && <Badge variant="secondary">{it.categories.name}</Badge>}
                   </div>
                   {it.description && <p className="mt-1 text-xs text-muted-foreground line-clamp-1">{it.description}</p>}
                 </div>
-                <div className="flex gap-1">
-                  <Button variant="ghost" size="icon" onClick={() => openEdit(it)}><Pencil className="h-4 w-4" /></Button>
-                  <Button variant="ghost" size="icon" onClick={() => del.mutate(it.id)} title="Eliminar">
+                <div className="flex shrink-0 gap-1">
+                  <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => openEdit(it)}><Pencil className="h-4 w-4" /></Button>
+                  <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => del.mutate(it.id)} title="Eliminar">
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </div>

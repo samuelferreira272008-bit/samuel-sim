@@ -125,26 +125,26 @@ export function CommentSection({ postId }: CommentSectionProps) {
       ) : (
         <div className="space-y-4">
           {comments.map((comment: any) => (
-            <div key={comment.id} className="flex gap-3 rounded-lg bg-muted/50 p-4">
-              <Avatar className="h-8 w-8">
+            <div key={comment.id} className="flex gap-3 rounded-lg bg-muted/50 p-3.5 sm:p-4">
+              <Avatar className="h-8 w-8 shrink-0">
                 <AvatarFallback className="text-xs">
                   {(comment.profiles?.display_name || "U")[0].toUpperCase()}
                 </AvatarFallback>
               </Avatar>
-              <div className="flex-1">
-                <div className="mb-1 flex items-center justify-between">
-                  <span className="text-sm font-medium text-foreground">
+              <div className="min-w-0 flex-1">
+                <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                  <span className="truncate text-sm font-medium text-foreground">
                     {comment.profiles?.display_name || "Utilizador"}
                   </span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground">
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="text-xs text-muted-foreground tabular-nums">
                       {new Date(comment.created_at).toLocaleDateString("pt-PT")}
                     </span>
                     {user?.id === comment.user_id && (
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-6 w-6"
+                        className="h-8 w-8"
                         onClick={() => deleteComment.mutate(comment.id)}
                       >
                         <Trash2 className="h-3.5 w-3.5 text-destructive" />
@@ -152,7 +152,7 @@ export function CommentSection({ postId }: CommentSectionProps) {
                     )}
                   </div>
                 </div>
-                <p className="text-sm text-foreground/80">{comment.content}</p>
+                <p className="text-sm text-foreground/80 [overflow-wrap:anywhere]">{comment.content}</p>
               </div>
             </div>
           ))}

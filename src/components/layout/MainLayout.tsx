@@ -7,9 +7,9 @@ import { usePageViewTracking } from "@/hooks/useAnalytics";
 export function MainLayout() {
   usePageViewTracking();
   return (
-    <div className="flex min-h-[100dvh] flex-col">
+    <div className="flex min-h-[100dvh] flex-col overflow-x-clip">
       <Navbar />
-      <main className="flex-1 pb-20 md:pb-0">
+      <main className="min-w-0 flex-1 pb-24 md:pb-0">
         <Outlet />
       </main>
       <Footer />

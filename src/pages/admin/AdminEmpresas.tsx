@@ -89,12 +89,12 @@ export default function AdminEmpresas() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2"><Building2 className="h-6 w-6" /> Empresas</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2"><Building2 className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" /> Empresas</h1>
           <p className="text-sm text-muted-foreground">Negócios apresentados em /empresas, com missão, visão, media e vínculos a produtos/projectos/ferramentas.</p>
         </div>
-        <Button onClick={openCreate}><Plus className="mr-2 h-4 w-4" /> Nova empresa</Button>
+        <Button onClick={openCreate} className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px]"><Plus className="mr-2 h-4 w-4" /> Nova empresa</Button>
       </div>
 
       {isLoading ? (
@@ -105,24 +105,24 @@ export default function AdminEmpresas() {
         <div className="grid gap-3">
           {businesses.map((b: any) => (
             <Card key={b.id}>
-              <CardContent className="flex items-center gap-4 p-4">
+              <CardContent className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 p-4">
                 {b.logo_url
-                  ? <img src={b.logo_url} alt="" className="h-12 w-12 rounded-md border bg-checker object-contain p-1" />
-                  : <div className="h-12 w-12 rounded-md bg-muted" />}
+                  ? <img src={b.logo_url} alt="" className="h-12 w-12 shrink-0 rounded-md border bg-checker object-contain p-1" />
+                  : <div className="h-12 w-12 shrink-0 rounded-md bg-muted" />}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-semibold text-foreground">{b.name}</h3>
+                    <h3 className="font-semibold text-foreground break-words">{b.name}</h3>
                     <Badge variant={b.is_published ? "default" : "secondary"}>{b.is_published ? "Publicada" : "Rascunho"}</Badge>
                     <span className="text-xs text-muted-foreground">/{b.slug}</span>
                   </div>
                   {b.tagline && <p className="mt-1 text-xs text-muted-foreground line-clamp-1">{b.tagline}</p>}
                 </div>
-                <div className="flex gap-1">
-                  <Button variant="ghost" size="icon" onClick={() => setLinkDialog(b.id)} title="Vínculos">
+                <div className="flex shrink-0 gap-1">
+                  <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => setLinkDialog(b.id)} title="Vínculos">
                     <LinkIcon className="h-4 w-4" />
                   </Button>
-                  <Button variant="ghost" size="icon" onClick={() => openEdit(b)}><Pencil className="h-4 w-4" /></Button>
-                  <Button variant="ghost" size="icon" onClick={() => remove.mutate(b.id)} title="Eliminar">
+                  <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => openEdit(b)}><Pencil className="h-4 w-4" /></Button>
+                  <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => remove.mutate(b.id)} title="Eliminar">
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </div>

@@ -239,7 +239,7 @@ export default function BlogPost() {
   const repoItem = (post as any)._repoItem;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-16 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <Link to="/blog" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors">
           <ArrowLeft className="h-4 w-4" /> Voltar ao blog
@@ -269,14 +269,14 @@ export default function BlogPost() {
             </Badge>
           )}
         </div>
-        <h1 className="text-3xl font-bold leading-tight text-foreground sm:text-4xl">{post.title}</h1>
-        <div className="mt-4 flex items-center gap-4 text-sm text-muted-foreground">
+        <h1 className="text-2xl font-bold leading-tight text-foreground sm:text-4xl break-words">{post.title}</h1>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <User className="h-4 w-4" />
+            <User className="h-4 w-4 shrink-0" />
             {(post as any).author_name || "Samuel Simão"}
           </span>
           <span className="flex items-center gap-1.5">
-            <Calendar className="h-4 w-4" />
+            <Calendar className="h-4 w-4 shrink-0" />
             <time dateTime={post.created_at}>{date}</time>
           </span>
         </div>
@@ -308,16 +308,16 @@ export default function BlogPost() {
 
       {/* Repo Item Actions & Gallery */}
       {repoItem && (repoItem.content_url || repoItem.download_url) && (
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
           {repoItem.content_url && (
-            <Button asChild>
+            <Button asChild className="min-h-[44px] w-full sm:w-auto">
               <a href={repoItem.content_url} target="_blank" rel="noopener noreferrer">
                 Abrir Link <ExternalLink className="ml-2 h-4 w-4" />
               </a>
             </Button>
           )}
           {repoItem.download_url && (
-            <Button variant="outline" asChild>
+            <Button variant="outline" asChild className="min-h-[44px] w-full sm:w-auto">
               <a href={repoItem.download_url} target="_blank" rel="noopener noreferrer" download>
                 <Download className="mr-2 h-4 w-4" /> Download
               </a>
@@ -328,18 +328,18 @@ export default function BlogPost() {
 
       {/* Links */}
       {links.length > 0 && (
-        <div className="mt-10 rounded-lg border border-border p-6">
+        <div className="mt-10 rounded-xl border border-border p-4 sm:p-6">
           <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <ExternalLink className="h-5 w-5" /> Links Úteis
+            <ExternalLink className="h-5 w-5 shrink-0" /> Links Úteis
           </h3>
-          <ul className="space-y-2">
+          <ul className="space-y-2.5">
             {links.map((link: any) => (
               <li key={link.id}>
                 <a
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-primary hover:underline"
+                  className="inline-flex min-h-[36px] items-center text-sm text-primary hover:underline [overflow-wrap:anywhere]"
                 >
                   {link.title}
                 </a>
@@ -351,16 +351,16 @@ export default function BlogPost() {
 
       {/* Resources */}
       {resources.length > 0 && (
-        <div className="mt-6 rounded-lg border border-border p-6">
+        <div className="mt-6 rounded-xl border border-border p-4 sm:p-6">
           <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-foreground">
-            <Download className="h-5 w-5" /> Recursos para Download
+            <Download className="h-5 w-5 shrink-0" /> Recursos para Download
           </h3>
           <div className="flex flex-wrap gap-3">
             {resources.map((res: any) => (
-              <a key={res.id} href={res.file_url} target="_blank" rel="noopener noreferrer">
-                <Button variant="outline" size="sm" className="gap-2">
-                  <Download className="h-4 w-4" />
-                  {res.title}
+              <a key={res.id} href={res.file_url} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button variant="outline" size="sm" className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto gap-2">
+                  <Download className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{res.title}</span>
                 </Button>
               </a>
             ))}

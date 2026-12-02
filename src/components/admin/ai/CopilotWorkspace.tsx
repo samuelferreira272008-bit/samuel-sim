@@ -182,11 +182,11 @@ export function CopilotWorkspace({
   return (
     <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
       {/* Left column: Autonomous Copilot Console */}
-      <section className="flex flex-col rounded-lg border border-border bg-card">
+      <section className="flex min-w-0 flex-col rounded-lg border border-border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <Bot className="h-4 w-4 text-foreground" />
-            <div>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Bot className="h-4 w-4 shrink-0 text-foreground" />
+            <div className="min-w-0">
               <h2 className="text-sm font-semibold text-foreground">Copiloto de Gestão</h2>
               <p className="text-xs text-muted-foreground">
                 Blog, Apps, Loja, Empresas, Posters e Operações · Gemini 4 Hydrogen
@@ -268,13 +268,13 @@ export function CopilotWorkspace({
             messages.map((entry) => (
               <div
                 key={entry.id}
-                className={`rounded-lg border p-3.5 text-sm ${
+                className={`min-w-0 rounded-lg border p-3.5 text-sm [overflow-wrap:anywhere] ${
                   entry.role === "user"
-                    ? "ml-8 border-border bg-muted/40"
-                    : "mr-4 border-border bg-background"
+                    ? "ml-4 sm:ml-8 border-border bg-muted/40"
+                    : "mr-0 sm:mr-4 border-border bg-background"
                 }`}
               >
-                <div className="mb-1.5 flex items-center justify-between text-xs text-muted-foreground">
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span className="font-medium text-foreground">
                     {entry.role === "user" ? "Tu" : "Copiloto Samuel Simão"}
                   </span>
@@ -348,7 +348,7 @@ export function CopilotWorkspace({
       </section>
 
       {/* Right column: Action Inspector & Live Preview */}
-      <aside className="flex flex-col rounded-lg border border-border bg-card">
+      <aside className="flex min-w-0 flex-col rounded-lg border border-border bg-card">
         <div className="border-b border-border px-4 py-3">
           <h2 className="text-sm font-semibold text-foreground">
             Inspetor de Ações &amp; Rascunhos

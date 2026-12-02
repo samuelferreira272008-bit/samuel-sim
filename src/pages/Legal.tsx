@@ -63,9 +63,9 @@ export default function Legal({ kind }: { kind: "terms" | "privacy" }) {
     : profile?.privacy_text?.trim() || defaultPrivacy;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8">
       <p className="text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground">Legal</p>
-      <h1 className="mt-2 text-4xl font-bold tracking-tight text-foreground">{title}</h1>
+      <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">{title}</h1>
       {profile?.updated_at && (
         <p className="mt-2 text-sm text-muted-foreground">
           Última atualização: {new Date(profile.updated_at).toLocaleDateString("pt-PT")}
@@ -79,7 +79,7 @@ export default function Legal({ kind }: { kind: "terms" | "privacy" }) {
           <Skeleton className="h-32 w-full" />
         </div>
       ) : (
-        <article className="prose prose-neutral mt-8 max-w-none dark:prose-invert rounded-2xl border border-border/60 bg-card p-6 sm:p-10">
+        <article className="prose prose-neutral mt-8 max-w-none dark:prose-invert rounded-2xl border border-border/60 bg-card p-5 sm:p-10">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
         </article>
       )}

@@ -116,7 +116,7 @@ export default function Sobre() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-          className="space-y-6 lg:sticky lg:top-24 lg:self-start"
+          className="min-w-0 space-y-6 lg:sticky lg:top-24 lg:self-start"
         >
           <PhotoFrame src={mainPhoto} alt={fullName} />
           {extraPhotos.length > 0 ? (
@@ -191,7 +191,7 @@ export default function Sobre() {
           )}
         </motion.div>
 
-        <div>
+        <div className="min-w-0">
           <motion.h1
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -267,8 +267,8 @@ export default function Sobre() {
                               className="h-10 w-10 rounded-lg border border-border/60 bg-checker object-contain p-1"
                             />
                           )}
-                          <div>
-                            <Link to={`/empresas/${b.slug}`} className="font-semibold text-foreground hover:underline">
+                          <div className="min-w-0">
+                            <Link to={`/empresas/${b.slug}`} className="font-semibold text-foreground hover:underline [overflow-wrap:anywhere]">
                               {b.name}
                             </Link>
                             {b.tagline && <p className="text-xs text-muted-foreground line-clamp-1">{b.tagline}</p>}

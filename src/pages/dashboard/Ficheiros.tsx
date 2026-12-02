@@ -79,9 +79,9 @@ export default function Ficheiros() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="secure-file">Ficheiro</Label>
-            <div className="flex gap-2">
-              <Input id="secure-file" type="file" onChange={onUpload} disabled={uploading} />
-              <Button disabled={uploading} className="shrink-0">
+            <div className="flex flex-col sm:flex-row gap-2">
+              <Input id="secure-file" type="file" onChange={onUpload} disabled={uploading} className="min-w-0" />
+              <Button disabled={uploading} className="shrink-0 min-h-[44px] sm:min-h-[40px] w-full sm:w-auto">
                 {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
               </Button>
             </div>
@@ -89,10 +89,10 @@ export default function Ficheiros() {
         </CardContent>
       </Card>
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">Biblioteca</h2>
         <Select value={filter} onValueChange={(value) => setFilter(value as FileKind | "all")}>
-          <SelectTrigger className="w-44"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-full sm:w-44 min-h-[44px] sm:min-h-[40px]"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Todos</SelectItem>
             <SelectItem value="course">Cursos</SelectItem>
@@ -112,8 +112,8 @@ export default function Ficheiros() {
             <Card key={file.id}>
               <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <FileArchive className="h-4 w-4 text-muted-foreground" />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <FileArchive className="h-4 w-4 shrink-0 text-muted-foreground" />
                     <p className="truncate font-medium">{file.name}</p>
                     <Badge variant="secondary">{labels[file.type]}</Badge>
                   </div>
@@ -121,7 +121,7 @@ export default function Ficheiros() {
                     {file.mime_type ?? "Ficheiro"} · {file.size_bytes ? `${Math.round(file.size_bytes / 1024)} KB` : "tamanho desconhecido"}
                   </p>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => downloadSecureFile(file)}>
+                <Button variant="outline" size="sm" onClick={() => downloadSecureFile(file)} className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto">
                   <Download className="mr-2 h-4 w-4" />
                   Download
                 </Button>

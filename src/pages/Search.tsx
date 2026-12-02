@@ -49,19 +49,19 @@ export default function SearchPage() {
   }, [trimmedQuery, type]);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold text-foreground">Pesquisa</h1>
-        <p className="text-muted-foreground">Encontra conteúdos, projetos e produtos da plataforma.</p>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Pesquisa</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">Encontra conteúdos, projetos e produtos da plataforma.</p>
       </div>
 
-      <div className="mt-8 grid gap-3 sm:grid-cols-[1fr_180px]">
+      <div className="mt-6 sm:mt-8 grid gap-3 sm:grid-cols-[1fr_180px]">
         <div className="relative">
           <SearchIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Pesquisar..." className="pl-9" />
+          <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Pesquisar..." className="min-h-[44px] pl-9" />
         </div>
         <Select value={type} onValueChange={(value) => setType(value as SearchType)}>
-          <SelectTrigger><SelectValue /></SelectTrigger>
+          <SelectTrigger className="min-h-[44px]"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Todos</SelectItem>
             <SelectItem value="post">Blog</SelectItem>
@@ -71,7 +71,7 @@ export default function SearchPage() {
         </Select>
       </div>
 
-      <div className="mt-8 space-y-3">
+      <div className="mt-6 sm:mt-8 space-y-3">
         {loading ? (
           <p className="text-sm text-muted-foreground">A pesquisar...</p>
         ) : trimmedQuery.length < 2 ? (
@@ -80,14 +80,14 @@ export default function SearchPage() {
           <p className="text-sm text-muted-foreground">Nenhum resultado encontrado.</p>
         ) : (
           results.map((result) => (
-            <Link key={`${result.type}-${result.id}`} to={result.url}>
+            <Link key={`${result.type}-${result.id}`} to={result.url} className="block">
               <Card className="transition-colors hover:bg-accent">
                 <CardContent className="p-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-semibold text-foreground">{result.title}</h2>
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
+                    <h2 className="font-semibold text-foreground break-words">{result.title}</h2>
                     <Badge variant="secondary">{typeLabel[result.type]}</Badge>
                   </div>
-                  {result.description && <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{result.description}</p>}
+                  {result.description && <p className="mt-2 line-clamp-2 text-sm text-muted-foreground [overflow-wrap:anywhere]">{result.description}</p>}
                 </CardContent>
               </Card>
             </Link>

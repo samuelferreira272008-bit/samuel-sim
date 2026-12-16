@@ -47,8 +47,8 @@ export function ExternalAgentsPanel({ serviceRoleConfigured }: ExternalAgentsPan
     setLoading(true);
     try {
       const res = await aiManagerApi.getTokens();
-      setTokens(res.tokens);
-      setMigrationPending(res.migrationPending);
+      setTokens(Array.isArray(res?.tokens) ? res.tokens : []);
+      setMigrationPending(Boolean(res?.migrationPending));
     } catch (err) {
       toast({
         title: "Erro ao carregar tokens",
@@ -370,7 +370,7 @@ export function ExternalAgentsPanel({ serviceRoleConfigured }: ExternalAgentsPan
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground tabular-nums">
-                      Escopos: {tok.scopes.join(", ")} · Último uso:{" "}
+                      Escopos: {Array.isArray(tok.scopes) ? tok.scopes.join(", ") : "—"} · Último uso:{" "}
                       {tok.last_used_at
                         ? new Date(tok.last_used_at).toLocaleString("pt-PT")
                         : "Nunca"}

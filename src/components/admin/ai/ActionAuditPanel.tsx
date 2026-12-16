@@ -49,9 +49,9 @@ export function ActionAuditPanel({
     setLoadingLogs(true);
     aiManagerApi
       .getLogs(50)
-      .then((res) => setLogs(res.logs))
+      .then((res) => setLogs(Array.isArray(res?.logs) ? res.logs : []))
       .catch(() => {
-        // Ignore silent fetch errors
+        setLogs([]);
       })
       .finally(() => setLoadingLogs(false));
   }, []);
@@ -87,7 +87,7 @@ export function ActionAuditPanel({
     }
   }
 
-  const filteredLogs = logs.filter((log) =>
+  const filteredLogs = (Array.isArray(logs) ? logs : []).filter((log) =>
     actorFilter === "all" ? true : log.actor_type === actorFilter,
   );
 

@@ -25,6 +25,7 @@ type WorkspaceTab = "copilot" | "posters" | "agents" | "audit";
 export default function AdminAI() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("copilot");
   const [status, setStatus] = useState<AiManagerStatus | null>(null);
+  const [statusError, setStatusError] = useState<string | null>(null);
   const [settingsRow, setSettingsRow] = useState<SettingsState | null>(null);
   const [usage, setUsage] = useState<UsageEvent[]>([]);
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -32,38 +33,67 @@ export default function AdminAI() {
 
   const loadData = useCallback(async () => {
     setLoading(true);
-    const [statusRes, settingsRes, usageRes, conversationsRes] = await Promise.all([
-      aiManagerApi.getStatus().catch(() => null),
-      supabase.from("ai_settings" as never).select("*" as never).limit(1).maybeSingle(),
-      supabase
-        .from("ai_usage_events" as never)
-        .select("id,tokens_used,model,created_at" as never)
-        .order("created_at" as never, { ascending: false })
-        .limit(100),
-      supabase
-        .from("ai_conversations" as never)
-        .select("id,user_id,messages,created_at" as never)
-        .order("created_at" as never, { ascending: false })
-        .limit(20),
-    ]);
+    setStatusError(null);
 
-    setStatus(statusRes);
-    const rawSettings = (settingsRes.data as unknown as Partial<SettingsState>) ?? null;
-    if (rawSettings?.id) {
-      setSettingsRow({
-        id: rawSettings.id,
-        enabled: rawSettings.enabled !== false,
-        instructions: rawSettings.instructions ?? "",
-        max_context_items: Number(rawSettings.max_context_items ?? 12),
-        publishing_mode:
-          rawSettings.publishing_mode === "auto_publish" ? "auto_publish" : "draft",
-        brand_voice:
-          rawSettings.brand_voice ??
-          "Direto, em 1.ª pessoa (Samuel Simão), prático e sem rodeios, em português acessível.",
-      });
+    const [statusResult, settingsResult, usageResult, conversationsResult] =
+      await Promise.allSettled([
+        aiManagerApi.getStatus(),
+        supabase.from("ai_settings" as never).select("*" as never).limit(1).maybeSingle(),
+        supabase
+          .from("ai_usage_events" as never)
+          .select("id,tokens_used,model,created_at" as never)
+          .order("created_at" as never, { ascending: false })
+          .limit(100),
+        supabase
+          .from("ai_conversations" as never)
+          .select("id,user_id,messages,created_at" as never)
+          .order("created_at" as never, { ascending: false })
+          .limit(20),
+      ]);
+
+    if (statusResult.status === "fulfilled") {
+      setStatus(statusResult.value);
+    } else {
+      setStatus(null);
+      setStatusError(
+        statusResult.reason instanceof Error
+          ? statusResult.reason.message
+          : "Não foi possível ligar ao serviço do Gestor IA.",
+      );
     }
-    setUsage((usageRes.data as unknown as UsageEvent[]) ?? []);
-    setConversations((conversationsRes.data as unknown as Conversation[]) ?? []);
+
+    if (settingsResult.status === "fulfilled") {
+      const rawSettings = (settingsResult.value.data as unknown as Partial<SettingsState>) ?? null;
+      if (rawSettings?.id) {
+        setSettingsRow({
+          id: rawSettings.id,
+          enabled: rawSettings.enabled !== false,
+          instructions: rawSettings.instructions ?? "",
+          max_context_items: Number(rawSettings.max_context_items ?? 12),
+          publishing_mode:
+            rawSettings.publishing_mode === "auto_publish" ? "auto_publish" : "draft",
+          brand_voice:
+            rawSettings.brand_voice ??
+            "Direto, em 1.ª pessoa (Samuel Simão), prático e sem rodeios, em português acessível.",
+        });
+      }
+    }
+
+    if (usageResult.status === "fulfilled" && Array.isArray(usageResult.value.data)) {
+      setUsage(usageResult.value.data as unknown as UsageEvent[]);
+    } else {
+      setUsage([]);
+    }
+
+    if (
+      conversationsResult.status === "fulfilled" &&
+      Array.isArray(conversationsResult.value.data)
+    ) {
+      setConversations(conversationsResult.value.data as unknown as Conversation[]);
+    } else {
+      setConversations([]);
+    }
+
     setLoading(false);
   }, []);
 
@@ -74,7 +104,10 @@ export default function AdminAI() {
   const totals = useMemo(
     () => ({
       requests: usage.length,
-      tokens: usage.reduce((sum, item) => sum + Number(item.tokens_used ?? 0), 0),
+      tokens: usage.reduce((sum, item) => {
+        const value = Number(item?.tokens_used ?? 0);
+        return sum + (Number.isFinite(value) ? value : 0);
+      }, 0),
       conversations: conversations.length,
     }),
     [usage, conversations],
@@ -86,6 +119,9 @@ export default function AdminAI() {
     { id: "agents", label: "Agentes & MCP", icon: KeyRound },
     { id: "audit", label: "Auditoria & Definições", icon: Activity },
   ];
+
+  const effectivePublishingMode =
+    status?.settings?.publishingMode ?? settingsRow?.publishing_mode ?? "draft";
 
   return (
     <div className="space-y-6">
@@ -115,11 +151,7 @@ export default function AdminAI() {
       <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
         <MetricCard
           title="Modo de publicação"
-          value={
-            status?.settings.publishingMode === "auto_publish"
-              ? "Automático"
-              : "Rascunho padrão"
-          }
+          value={effectivePublishingMode === "auto_publish" ? "Automático" : "Rascunho padrão"}
           loading={loading}
         />
         <MetricCard title="Pedidos IA" value={String(totals.requests)} loading={loading} />
@@ -134,6 +166,20 @@ export default function AdminAI() {
           loading={loading}
         />
       </div>
+
+      {statusError && (
+        <div className="flex items-start gap-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-xs text-foreground">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+          <div className="min-w-0 [overflow-wrap:anywhere]">
+            <p className="font-semibold">Serviço backend do Gestor IA indisponível</p>
+            <p className="mt-1 text-muted-foreground">
+              {statusError} Podes continuar a consultar métricas e definições locais, ou clicar em
+              &ldquo;Atualizar&rdquo; após confirmar que os endpoints <code>/api/ai-manager/*</code>{" "}
+              estão ativos no servidor.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Pending SQL migration notice if tables aren't created on Supabase yet */}
       {status?.migrationPending && (
@@ -182,7 +228,7 @@ export default function AdminAI() {
       {/* Active Workspace */}
       {activeTab === "copilot" && (
         <CopilotWorkspace
-          defaultPublishingMode={status?.settings.publishingMode ?? "draft"}
+          defaultPublishingMode={effectivePublishingMode}
           geminiConfigured={status?.geminiConfigured ?? true}
           onActionExecuted={loadData}
         />

@@ -21,6 +21,7 @@ import {
 import { NavLink } from "@/components/NavLink";
 import { useSEO } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import {
   Sidebar,
   SidebarContent,
@@ -131,7 +132,14 @@ export function AdminLayout() {
             </Button>
           </header>
           <main className="min-w-0 flex-1 p-4 sm:p-6">
-            <Outlet />
+            <ErrorBoundary
+              resetKey={location.pathname}
+              fallbackTitle="Erro ao carregar esta página de administração"
+              homeHref="/admin"
+              homeLabel="Ir para Dashboard"
+            >
+              <Outlet />
+            </ErrorBoundary>
           </main>
         </div>
       </div>

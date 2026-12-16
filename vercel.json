@@ -81,7 +81,7 @@
       "destination": "/api/meta?path=/$1"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|assets/).*)",
       "destination": "/index.html"
     }
   ]

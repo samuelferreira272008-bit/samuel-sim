@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -581,7 +581,7 @@ export default function Patrocinar() {
                 </thead>
                 <tbody className="divide-y divide-border/60 text-sm">
                   {categories.map((category) => (
-                    <div key={category} className="contents">
+                    <Fragment key={category}>
                       <tr className="bg-muted/40">
                         <td
                           colSpan={4}
@@ -634,7 +634,7 @@ export default function Patrocinar() {
                           </td>
                         </tr>
                       ))}
-                    </div>
+                    </Fragment>
                   ))}
                 </tbody>
               </table>

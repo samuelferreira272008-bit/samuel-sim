@@ -130,25 +130,75 @@ async function apiRequest<T>(url: string, init: RequestInit = {}): Promise<T> {
     },
   });
 
-  const body = (await res.json().catch(() => ({}))) as { error?: string } & T;
-  if (!res.ok) {
-    throw new Error(body.error || `Erro HTTP ${res.status}`);
+  const contentType = res.headers.get("content-type")?.toLowerCase() ?? "";
+  const rawText = await res.text();
+  let parsed: unknown = null;
+  if (rawText) {
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      parsed = null;
+    }
   }
-  return body;
+
+  if (!res.ok) {
+    const errMsg =
+      parsed && typeof parsed === "object" && "error" in parsed && typeof parsed.error === "string"
+        ? parsed.error
+        : `Erro HTTP ${res.status}`;
+    throw new Error(errMsg);
+  }
+
+  if (!contentType.includes("application/json") || !parsed || typeof parsed !== "object") {
+    throw new Error("API do Gestor IA indisponível neste servidor.");
+  }
+
+  return parsed as T;
+}
+
+function normalizeStatus(raw: Partial<AiManagerStatus>): AiManagerStatus {
+  const rawSettings = raw.settings ?? ({} as Partial<AiManagerStatus["settings"]>);
+  return {
+    geminiConfigured: Boolean(raw.geminiConfigured),
+    copilotModel: typeof raw.copilotModel === "string" ? raw.copilotModel : "gemini-4-hydrogen",
+    externalAgentsReady: Boolean(raw.externalAgentsReady),
+    serviceRoleConfigured: Boolean(raw.serviceRoleConfigured),
+    migrationPending: Boolean(raw.migrationPending),
+    settings: {
+      id: rawSettings.id,
+      enabled: rawSettings.enabled !== false,
+      instructions: typeof rawSettings.instructions === "string" ? rawSettings.instructions : "",
+      publishingMode: rawSettings.publishingMode === "auto_publish" ? "auto_publish" : "draft",
+      brandVoice:
+        typeof rawSettings.brandVoice === "string"
+          ? rawSettings.brandVoice
+          : "Direto, em 1.ª pessoa (Samuel Simão), prático e sem rodeios, em português acessível.",
+      allowedScopes: Array.isArray(rawSettings.allowedScopes) ? rawSettings.allowedScopes : [],
+      migrationPending: Boolean(rawSettings.migrationPending),
+    },
+  };
 }
 
 export const aiManagerApi = {
-  getStatus: () => apiRequest<AiManagerStatus>("/api/ai-manager/status"),
+  getStatus: async () => normalizeStatus(await apiRequest<AiManagerStatus>("/api/ai-manager/status")),
 
-  runCopilot: (payload: {
+  runCopilot: async (payload: {
     message: string;
     history?: CopilotTurn[];
     overridePublishingMode?: PublishingMode;
-  }) =>
-    apiRequest<CopilotResponse>("/api/ai-manager/copilot", {
+  }) => {
+    const raw = await apiRequest<CopilotResponse>("/api/ai-manager/copilot", {
       method: "POST",
       body: JSON.stringify(payload),
-    }),
+    });
+    return {
+      reply: typeof raw.reply === "string" ? raw.reply : "",
+      actions: Array.isArray(raw.actions) ? raw.actions : [],
+      model: typeof raw.model === "string" ? raw.model : "gemini-4-hydrogen",
+      tokensUsed: Number.isFinite(Number(raw.tokensUsed)) ? Number(raw.tokensUsed) : 0,
+      publishingMode: raw.publishingMode === "auto_publish" ? "auto_publish" : "draft",
+    } satisfies CopilotResponse;
+  },
 
   generatePoster: (payload: {
     prompt: string;
@@ -187,15 +237,35 @@ export const aiManagerApi = {
       body: JSON.stringify(payload),
     }),
 
-  getTargets: () => apiRequest<AttachableTargets>("/api/ai-manager/targets"),
+  getTargets: async (): Promise<AttachableTargets> => {
+    const raw = await apiRequest<Partial<AttachableTargets>>("/api/ai-manager/targets");
+    return {
+      posts: Array.isArray(raw.posts) ? raw.posts : [],
+      repo: Array.isArray(raw.repo) ? raw.repo : [],
+      products: Array.isArray(raw.products) ? raw.products : [],
+      businesses: Array.isArray(raw.businesses) ? raw.businesses : [],
+    };
+  },
 
-  getLogs: (limit = 40) =>
-    apiRequest<{ logs: ActionLogRow[]; migrationPending: boolean }>(
+  getLogs: async (limit = 40) => {
+    const raw = await apiRequest<{ logs?: ActionLogRow[]; migrationPending?: boolean }>(
       `/api/ai-manager/logs?limit=${limit}`,
-    ),
+    );
+    return {
+      logs: Array.isArray(raw.logs) ? raw.logs : [],
+      migrationPending: Boolean(raw.migrationPending),
+    };
+  },
 
-  getTokens: () =>
-    apiRequest<{ tokens: AgentTokenRow[]; migrationPending: boolean }>("/api/ai-manager/tokens"),
+  getTokens: async () => {
+    const raw = await apiRequest<{ tokens?: AgentTokenRow[]; migrationPending?: boolean }>(
+      "/api/ai-manager/tokens",
+    );
+    return {
+      tokens: Array.isArray(raw.tokens) ? raw.tokens : [],
+      migrationPending: Boolean(raw.migrationPending),
+    };
+  },
 
   createToken: (payload: {
     name: string;

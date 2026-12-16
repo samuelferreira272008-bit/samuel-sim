@@ -169,11 +169,11 @@ export function PosterStudio({ onPosterCreated }: PosterStudioProps) {
 
   const selectableItems = (() => {
     if (!targets) return [];
-    if (attachType === "post") return targets.posts.map((p) => ({ id: p.id, label: p.title }));
-    if (attachType === "product") return targets.products.map((p) => ({ id: p.id, label: p.name }));
+    if (attachType === "post") return (targets.posts ?? []).map((p) => ({ id: p.id, label: p.title }));
+    if (attachType === "product") return (targets.products ?? []).map((p) => ({ id: p.id, label: p.name }));
     if (attachType === "repo")
-      return targets.repo.map((r) => ({ id: r.id, label: `[${r.type}] ${r.title}` }));
-    return targets.businesses.map((b) => ({ id: b.id, label: b.name }));
+      return (targets.repo ?? []).map((r) => ({ id: r.id, label: `[${r.type}] ${r.title}` }));
+    return (targets.businesses ?? []).map((b) => ({ id: b.id, label: b.name }));
   })();
 
   return (
@@ -310,7 +310,7 @@ export function PosterStudio({ onPosterCreated }: PosterStudioProps) {
           {poster ? (
             <img
               src={poster.imageUrl}
-              alt={poster.spec.headline}
+              alt={poster.spec?.headline ?? "Poster gerado"}
               className="max-h-[420px] w-auto rounded object-contain shadow-sm"
             />
           ) : (

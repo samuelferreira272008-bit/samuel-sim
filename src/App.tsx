@@ -1,10 +1,11 @@
 import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { useRouteMetadata } from "@/hooks/useRouteMetadata";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { MainLayout } from "@/components/layout/MainLayout";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
@@ -87,6 +88,15 @@ function RouteMetadata() {
   return null;
 }
 
+function AppRoutesWrapper({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  return (
+    <ErrorBoundary resetKey={location.pathname} homeHref="/" homeLabel="Voltar ao início">
+      <Suspense fallback={<PageLoader />}>{children}</Suspense>
+    </ErrorBoundary>
+  );
+}
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
@@ -94,7 +104,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <RouteMetadata />
-          <Suspense fallback={<PageLoader />}>
+          <AppRoutesWrapper>
             <Routes>
               {/* Public routes */}
               <Route element={<MainLayout />}>
@@ -170,7 +180,7 @@ const App = () => (
 
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </Suspense>
+          </AppRoutesWrapper>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>

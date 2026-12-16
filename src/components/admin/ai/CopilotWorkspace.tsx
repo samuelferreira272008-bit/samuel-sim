@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -74,11 +74,18 @@ export function CopilotWorkspace({
   onActionExecuted,
 }: CopilotWorkspaceProps) {
   const [sessionMode, setSessionMode] = useState<PublishingMode>(defaultPublishingMode);
+  const [modeTouched, setModeTouched] = useState(false);
   const [promptInput, setPromptInput] = useState("");
   const [running, setRunning] = useState(false);
   const [messages, setMessages] = useState<ChatEntry[]>([]);
   const [inspectorItems, setInspectorItems] = useState<ExecutedActionRecord[]>([]);
   const [togglingId, setTogglingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!modeTouched) {
+      setSessionMode(defaultPublishingMode);
+    }
+  }, [defaultPublishingMode, modeTouched]);
 
   async function submitPrompt(overrideText?: string) {
     const text = (overrideText ?? promptInput).trim();
@@ -106,18 +113,19 @@ export function CopilotWorkspace({
         overridePublishingMode: sessionMode,
       });
 
+      const actions = Array.isArray(response?.actions) ? response.actions : [];
       const modelEntry: ChatEntry = {
         id: `model-${Date.now()}`,
         role: "model",
-        text: response.reply,
-        actions: response.actions,
-        tokensUsed: response.tokensUsed,
+        text: typeof response?.reply === "string" ? response.reply : "",
+        actions,
+        tokensUsed: response?.tokensUsed,
       };
 
       setMessages((prev) => [...prev, modelEntry]);
 
-      if (response.actions.length > 0) {
-        setInspectorItems((prev) => [...response.actions, ...prev]);
+      if (actions.length > 0) {
+        setInspectorItems((prev) => [...actions, ...prev]);
         onActionExecuted();
       }
     } catch (err) {
@@ -197,7 +205,10 @@ export function CopilotWorkspace({
           <div className="flex items-center gap-1 rounded-md border border-border bg-muted/40 p-1">
             <button
               type="button"
-              onClick={() => setSessionMode("draft")}
+              onClick={() => {
+                setModeTouched(true);
+                setSessionMode("draft");
+              }}
               className={`min-h-[36px] rounded px-3 text-xs font-medium transition-colors ${
                 sessionMode === "draft"
                   ? "bg-background text-foreground shadow-sm"
@@ -208,7 +219,10 @@ export function CopilotWorkspace({
             </button>
             <button
               type="button"
-              onClick={() => setSessionMode("auto_publish")}
+              onClick={() => {
+                setModeTouched(true);
+                setSessionMode("auto_publish");
+              }}
               className={`min-h-[36px] rounded px-3 text-xs font-medium transition-colors ${
                 sessionMode === "auto_publish"
                   ? "bg-background text-foreground shadow-sm"
@@ -284,7 +298,7 @@ export function CopilotWorkspace({
                 </div>
 
                 <div className="prose prose-sm max-w-none dark:prose-invert text-foreground">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{entry.text}</ReactMarkdown>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{String(entry.text ?? "")}</ReactMarkdown>
                 </div>
 
                 {entry.actions && entry.actions.length > 0 && (
